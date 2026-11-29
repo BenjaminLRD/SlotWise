@@ -15,6 +15,53 @@ as the final authority on booking conflicts.
 > [docs/resources.md](docs/resources.md), [docs/reservations.md](docs/reservations.md),
 > [docs/waitlists.md](docs/waitlists.md) and [docs/analytics.md](docs/analytics.md).
 
+## Screenshots
+
+Captured from the running application (demonstration data only).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s18_admin_dashboard.jpg" alt="Dashboard" width="100%"><br>
+      <sub><b>Dashboard</b>: organizations and shortcuts</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s04_resources.jpg" alt="Resource browsing" width="100%"><br>
+      <sub><b>Resources</b>: browse and filter shared resources</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="report/screenshots/n09_availability_book_button.jpg" alt="Availability" width="100%"><br>
+      <sub><b>Availability</b>: opening hours, reserved and free times</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s08_booking_form.jpg" alt="Reservation booking" width="100%"><br>
+      <sub><b>Booking</b>: reserve a time with the booking rules shown</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s12_waitlist_waiting.jpg" alt="Waitlist" width="100%"><br>
+      <sub><b>Waitlist</b>: a FIFO queue entry for a taken time</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s20_analytics_top.jpg" alt="Analytics" width="100%"><br>
+      <sub><b>Analytics</b>: utilization, cancellations and CSV exports</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="report/screenshots/s19_resource_reservations.jpg" alt="Resource management" width="100%"><br>
+      <sub><b>Resource management</b>: reservations, schedule, maintenance, managers</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="report/screenshots/n01_map_white_markers.jpg" alt="Campus map" width="100%"><br>
+      <sub><b>Campus map</b>: Thapar demonstration inventory</sub>
+    </td>
+  </tr>
+</table>
+
 ## Features
 
 - **Accounts:** registration with server-side validation, normalized unique email, BCrypt-hashed passwords,
