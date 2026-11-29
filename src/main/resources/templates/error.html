@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${status == 403} ? 'Access denied' : (${status == 404} ? 'Page not found' : 'Something went wrong'))}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container py-5" id="main">
+    <div class="mx-auto text-center" style="max-width: 30rem; padding-top: 3rem">
+        <p class="sw-pill mb-4"><svg class="sw-i" aria-hidden="true" style="color: var(--sw-accent-strong)"><use th:href="@{/images/icons.svg#alert}"/></svg>Error <span th:text="${status}">500</span></p>
+        <h1 th:text="${status == 403} ? 'Access denied' : (${status == 404} ? 'Page not found' : 'That did not work')">That did not work</h1>
+        <p class="text-secondary mt-2 mb-4"
+           th:text="${message} ?: (${status == 404} ? 'The page you asked for does not exist.' : (${status == 403} ? 'You are not allowed to view this page.' : 'The request could not be completed.'))">
+            The request could not be completed.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <a class="btn btn-success" th:href="@{/}">Back to start</a>
+            <a class="btn btn-outline-secondary" th:href="@{/dashboard}" data-history-back>Go back</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${resource.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${resource.name}">Resource</h1>
+            <span th:replace="~{fragments/layout :: statusBadge(${resource.status})}"></span>
+        </div>
+        <a th:if="${canManage}" class="btn btn-outline-emerald" th:href="@{/resources/{id}/edit(id=${resource.id})}">Edit details</a>
+    </div>
+    <ul th:replace="~{fragments/layout :: resourceTabs('overview')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <div class="alert alert-warning" th:if="${resource.status.name() == 'UNDER_MAINTENANCE'}">This resource is currently under maintenance and cannot be used.</div>
+    <div class="alert alert-secondary" th:if="${resource.status.name() == 'INACTIVE'}">This resource is inactive. Only people who manage it can see it.</div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Details</h2>
+                <dl class="row small mb-0">
+                    <dt class="col-5 text-secondary">Category</dt><dd class="col-7" th:text="${resource.category}">Category</dd>
+                    <dt class="col-5 text-secondary">Location</dt><dd class="col-7" th:text="${resource.location} ?: '—'">Room</dd>
+                    <dt class="col-5 text-secondary">Capacity</dt><dd class="col-7" th:text="${resource.capacity}">10</dd>
+                    <dt class="col-5 text-secondary">Time zone</dt><dd class="col-7" th:text="${resource.timeZone}">UTC</dd>
+                    <dt class="col-12 text-secondary">Description</dt><dd class="col-12 mb-0" th:text="${resource.description} ?: 'No description.'">Description</dd>
+                </dl>
+            </div>
+            <div class="sw-panel mt-4" th:if="${canManage}">
+                <h2 class="h6 text-uppercase sw-eyebrow">Status</h2>
+                <form th:action="@{/resources/{id}/status(id=${resource.id})}" method="post" class="d-flex gap-2">
+                    <select name="status" class="form-select form-select-sm" aria-label="Status">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(), '_', ' ')}"
+                                th:selected="${s == resource.status}" th:disabled="${s.name() == 'INACTIVE' and !isAdmin}">ACTIVE</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Set</button>
+                </form>
+                <p class="small text-secondary mt-2 mb-0" th:unless="${isAdmin}">Only administrators can deactivate or reactivate resources.</p>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Weekly opening hours <span class="text-secondary text-lowercase" th:text="'(' + ${schedule.timeZone} + ')'"></span></h2>
+                <table class="table table-sm align-middle mb-0">
+                    <tbody>
+                    <tr th:each="d : ${schedule.days}">
+                        <th class="fw-normal text-secondary" style="width: 9rem" th:text="${#strings.capitalize(#strings.toLowerCase(d.dayOfWeek.name()))}">Monday</th>
+                        <td th:if="${d.closed}" class="text-secondary">Closed</td>
+                        <td th:unless="${d.closed}">
+                            <span th:each="i, st : ${d.intervals}"><span th:text="${#temporals.format(i.opensAt, 'HH:mm')} + '–' + ${#temporals.format(i.closesAt, 'HH:mm')}">09:00–18:00</span><span th:unless="${st.last}">, </span></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <a class="btn btn-sm btn-outline-emerald mt-3" th:href="@{/resources/{id}/availability(id=${resource.id})}">Check availability</a>
+            </div>
+            <div class="sw-panel mt-4" th:if="${canManage}">
+                <h2 class="h6 text-uppercase sw-eyebrow">Upcoming maintenance</h2>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(upcoming)}">None scheduled.</div>
+                <a class="small sw-link d-inline-block mb-2" th:href="@{/resources/{id}/maintenance(id=${resource.id})}">All maintenance, including past and cancelled &rarr;</a>
+                <ul class="list-unstyled small mb-0">
+                    <li th:each="m : ${upcoming}" class="mb-1">
+                        <span th:text="${#temporals.format(m.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(m.endsAtLocal, 'yyyy-MM-dd HH:mm')}">range</span>
+                        <span class="text-secondary" th:text="'· ' + ${m.reason}">reason</span>
+                    </li>
+                </ul>
+                <h2 class="h6 text-uppercase sw-eyebrow mt-4">Managers</h2>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(managerList)}">No managers assigned. Administrators manage every resource.</div>
+                <ul class="list-unstyled small mb-0">
+                    <li th:each="m : ${managerList}"><span th:text="${m.fullName}">Name</span> <span class="text-secondary" th:text="'(' + ${m.email} + ')'">email</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

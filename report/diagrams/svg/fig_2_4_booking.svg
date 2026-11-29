@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1330" viewBox="0 0 1500 1330" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="20" y="10" width="400" height="1150" rx="6" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.5"/>
+<rect x="20" y="10" width="400" height="34" rx="6" fill="#F1F3F5" stroke="#6B7785" stroke-width="1.5"/>
+<text x="220.0" y="31.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Member</text>
+<rect x="420" y="10" width="640" height="1150" rx="6" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.5"/>
+<rect x="420" y="10" width="640" height="34" rx="6" fill="#F1F3F5" stroke="#6B7785" stroke-width="1.5"/>
+<text x="740.0" y="31.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">SlotWise application (one transaction)</text>
+<rect x="1080" y="10" width="400" height="1150" rx="6" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.5"/>
+<rect x="1080" y="10" width="400" height="34" rx="6" fill="#F1F3F5" stroke="#6B7785" stroke-width="1.5"/>
+<text x="1280.0" y="31.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">PostgreSQL / outcome</text>
+<ellipse cx="210" cy="76" rx="10" ry="10" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<polyline points="210.0,86.0 210.0,101.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,112.0 204.6,100.0 215.4,100.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="60" y="112" width="300" height="66" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="210.0" y="137.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Choose a resource, date and time; submit</text>
+<text x="210.0" y="157.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">with an Idempotency-Key</text>
+<polyline points="360.0,145.0 529.2,145.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="540.0,145.0 528.0,150.4 528.0,139.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="540" y="112" width="400" height="66" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="740.0" y="137.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Authenticate (session cookie) and authorize: active</text>
+<text x="740.0" y="157.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">member of the resource&#x27;s organization</text>
+<polyline points="740.0,178.0 740.0,203.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,214.0 734.6,202.0 745.4,202.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="540" y="214" width="400" height="56" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="740.0" y="234.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">BEGIN transaction; lock the resource row (SELECT ...</text>
+<text x="740.0" y="254.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">FOR UPDATE)</text>
+<rect x="1100" y="214" width="360" height="56" rx="14" fill="#F1F3F5" stroke="#6B7785" stroke-width="1.8"/>
+<text x="1280.0" y="244.4" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Competing bookings of this resource wait for this lock</text>
+<polyline points="940.0,242.0 1089.2,242.0" fill="none" stroke="#6B7785" stroke-width="1.4" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polygon points="1100.0,242.0 1088.0,247.4 1088.0,236.6" fill="#6B7785" stroke="#6B7785" stroke-width="1.4"/>
+<polyline points="740.0,270.0 740.0,311.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,322.0 734.6,310.0 745.4,310.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polygon points="740.0,322.0 910.0,362.0 740.0,402.0 570.0,362.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="740.0" y="364.2" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Idempotency-Key already used?</text>
+<rect x="1100" y="334" width="360" height="60" rx="14" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="1280.0" y="357.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Same request: return the original reservation (replayed).</text>
+<text x="1280.0" y="374.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Different request: 409</text>
+<polyline points="910.0,362.0 1089.2,362.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1100.0,362.0 1088.0,367.4 1088.0,356.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="920" y="352.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">yes</text>
+<polyline points="740.0,402.0 740.0,431.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,442.0 734.6,430.0 745.4,430.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="748" y="416.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">no</text>
+<polygon points="740.0,437.0 940.0,482.0 740.0,527.0 540.0,482.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="740.0" y="475.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Resource ACTIVE and booking policy</text>
+<text x="740.0" y="492.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">satisfied?</text>
+<rect x="1100" y="450" width="360" height="64" rx="14" fill="#FDE8E8" stroke="#B03A3A" stroke-width="1.8"/>
+<text x="1280.0" y="475.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">422 with a clear message: duration, slot grid, notice,</text>
+<text x="1280.0" y="492.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">advance limit or per-user limit</text>
+<polyline points="940.0,482.0 1089.2,482.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1100.0,482.0 1088.0,487.4 1088.0,476.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="950" y="472.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">no</text>
+<polyline points="740.0,527.0 740.0,551.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,562.0 734.6,550.0 745.4,550.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="748" y="540.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">yes</text>
+<polygon points="740.0,562.0 940.0,602.0 740.0,642.0 540.0,602.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="740.0" y="595.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Inside opening hours and clear of</text>
+<text x="740.0" y="612.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">maintenance?</text>
+<rect x="1100" y="572" width="360" height="60" rx="14" fill="#FDE8E8" stroke="#B03A3A" stroke-width="1.8"/>
+<text x="1280.0" y="595.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">422: outside the resource&#x27;s operating hours / overlaps a</text>
+<text x="1280.0" y="612.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">maintenance period</text>
+<polyline points="940.0,602.0 1089.2,602.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1100.0,602.0 1088.0,607.4 1088.0,596.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="950" y="592.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">no</text>
+<polyline points="740.0,642.0 740.0,651.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,662.0 734.6,650.0 745.4,650.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="748" y="648.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">yes</text>
+<rect x="540" y="662" width="400" height="62" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="740.0" y="686.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Settle the waitlist first: expire offers that ran out, offer freed time to</text>
+<text x="740.0" y="703.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">the queue (same transaction)</text>
+<polyline points="740.0,724.0 740.0,753.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,764.0 734.6,752.0 745.4,752.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polygon points="740.0,764.0 950.0,806.0 740.0,848.0 530.0,806.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="740.0" y="799.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Overlaps a CONFIRMED or OFFERED</text>
+<text x="740.0" y="816.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">reservation?</text>
+<rect x="60" y="770" width="300" height="76" rx="14" fill="#FDE8E8" stroke="#B03A3A" stroke-width="1.8"/>
+<text x="210.0" y="801.8" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Told: &quot;That time is no longer available&quot; (409).</text>
+<text x="210.0" y="818.7" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">May join the FIFO waitlist for that exact time</text>
+<polyline points="530.0,806.0 370.8,806.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="360.0,806.0 372.0,800.6 372.0,811.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="490" y="796.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">yes</text>
+<polyline points="210.0,846.0 210.0,861.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,872.0 204.6,860.0 215.4,860.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="60" y="872" width="300" height="60" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="210.0" y="895.3" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Join the waitlist: entry WAITING, queue</text>
+<text x="210.0" y="913.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">position shown</text>
+<polyline points="210.0,932.0 210.0,947.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,958.0 204.6,946.0 215.4,946.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<ellipse cx="210" cy="970" rx="11" ry="11" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2"/>
+<ellipse cx="210" cy="970" rx="6" ry="6" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<polyline points="740.0,848.0 740.0,893.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,904.0 734.6,892.0 745.4,892.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="748" y="866.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">no</text>
+<rect x="540" y="904" width="400" height="56" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="740.0" y="934.5" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">INSERT reservation (status CONFIRMED); flush</text>
+<rect x="1100" y="880" width="360" height="104" rx="14" fill="#F1E9FA" stroke="#6B4BA1" stroke-width="1.8"/>
+<text x="1280.0" y="917.3" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">The exclusion constraint ex_reservations_no_overlap</text>
+<text x="1280.0" y="934.2" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">(btree_gist, tstzrange) is the final guard: a violation rolls</text>
+<text x="1280.0" y="951.1" font-size="13" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">back and answers 409</text>
+<polyline points="940.0,932.0 1089.2,932.0" fill="none" stroke="#6B4BA1" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polygon points="1100.0,932.0 1088.0,937.4 1088.0,926.6" fill="#6B4BA1" stroke="#6B4BA1" stroke-width="1.5"/>
+<polyline points="740.0,960.0 740.0,1009.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="740.0,1020.0 734.6,1008.0 745.4,1008.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="540" y="1020" width="400" height="56" rx="14" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="740.0" y="1050.5" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">COMMIT; redirect to the confirmation page</text>
+<polyline points="540.0,1048.0 370.8,1048.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="360.0,1048.0 372.0,1042.6 372.0,1053.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<rect x="60" y="1020" width="300" height="56" rx="14" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="210.0" y="1050.4" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">&quot;Your reservation is confirmed.&quot;</text>
+<polyline points="210.0,1076.0 210.0,1095.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,1106.0 204.6,1094.0 215.4,1094.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<ellipse cx="210" cy="1118" rx="11" ry="11" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2"/>
+<ellipse cx="210" cy="1118" rx="6" ry="6" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<text x="30" y="1206.5" font-size="14" fill="#6B7785" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Reading the diagram</text>
+<text x="30" y="1228.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Every database error rolls the whole transaction back before it reaches the caller.</text>
+<text x="30" y="1250.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Pre-checks give friendly messages; the database constraint is what guarantees no overlap.</text>
+<text x="30" y="1272.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Retrying with the same Idempotency-Key and request returns the original reservation.</text>
+</svg>

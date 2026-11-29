@@ -1,0 +1,297 @@
+name: CI
+
+# Pull requests and pushes to main. Nothing here pushes an image or deploys anything.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch/PR cancels the older run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # -------------------------------------------------------------------------------------------------------------------
+  # The full Java suite: unit tests (surefire, "test" phase) and integration tests (failsafe, "verify" phase).
+  # The integration tests need PostgreSQL. TestDatabase uses SLOTWISE_TEST_DB_URL / _USER / _PASSWORD when they are set
+  # (an external database), and Testcontainers otherwise. This job uses a real PostgreSQL 17 SERVICE container through
+  # those variables; the next job proves the Testcontainers path. No in-memory database is ever substituted.
+  # -------------------------------------------------------------------------------------------------------------------
+  java:
+    name: Java build and tests (PostgreSQL 17)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: slotwise_test
+          POSTGRES_USER: slotwise
+          # A throw-away value for a throw-away database that exists only for this job (not a secret).
+          POSTGRES_PASSWORD: ci-disposable-database-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U slotwise -d slotwise_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      SLOTWISE_TEST_DB_URL: jdbc:postgresql://localhost:5432/slotwise_test
+      SLOTWISE_TEST_DB_USER: slotwise
+      SLOTWISE_TEST_DB_PASSWORD: ci-disposable-database-password
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 25 (Temurin) with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Maven clean verify (unit + integration tests)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp clean verify
+
+      - name: Test summary
+        if: always()
+        run: |
+          {
+            echo "### Java test results"
+            for kind in surefire failsafe; do
+              dir="target/${kind}-reports"
+              [ -d "$dir" ] || continue
+              tests=0; failures=0; errors=0; skipped=0
+              for f in "$dir"/TEST-*.xml; do
+                [ -e "$f" ] || continue
+                line="$(grep -m1 -o '<testsuite [^>]*' "$f")"
+                t="$(echo "$line" | sed -n 's/.* tests="\([0-9]*\)".*/\1/p')"
+                fl="$(echo "$line" | sed -n 's/.* failures="\([0-9]*\)".*/\1/p')"
+                er="$(echo "$line" | sed -n 's/.* errors="\([0-9]*\)".*/\1/p')"
+                sk="$(echo "$line" | sed -n 's/.* skipped="\([0-9]*\)".*/\1/p')"
+                tests=$((tests + ${t:-0})); failures=$((failures + ${fl:-0})); errors=$((errors + ${er:-0})); skipped=$((skipped + ${sk:-0}))
+              done
+              echo "- **${kind}**: ${tests} tests, ${failures} failures, ${errors} errors, ${skipped} skipped"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-test-reports
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # The Testcontainers path: no SLOTWISE_TEST_DB_* variables, so the tests start a real postgres:17-alpine container
+  # through the runner's Docker. A representative subset (full suite runs in the job above); the log is checked so the
+  # job cannot pass by silently skipping the database tests.
+  # -------------------------------------------------------------------------------------------------------------------
+  testcontainers:
+    name: Integration tests via Testcontainers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run a subset of the integration tests on a Testcontainers PostgreSQL
+        run: |
+          chmod +x mvnw
+          set -o pipefail
+          ./mvnw -B -ntp verify \
+            -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false \
+            -Dit.test='HealthEndpointIT,ReservationBookingIT,ResourceCalendarIT' \
+            | tee testcontainers.log
+
+      - name: Prove that a container really started and the tests really ran
+        run: |
+          grep -E "postgres:17-alpine" testcontainers.log
+          grep -E "Tests run: [1-9][0-9]*, Failures: 0, Errors: 0, Skipped: 0$" testcontainers.log
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testcontainers-test-reports
+          path: |
+            target/failsafe-reports/
+            testcontainers.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # The headless-browser specs for the booking calendar (35 specs: DST repeated hour, exact booking instants, keyboard
+  # navigation, responsive layout). Same script as on a developer machine; PowerShell 7 and Chrome are preinstalled on
+  # GitHub's Ubuntu runners.
+  # -------------------------------------------------------------------------------------------------------------------
+  calendar-specs:
+    name: JavaScript calendar specs (headless Chrome)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Browser and PowerShell versions
+        run: |
+          google-chrome --version
+          pwsh --version
+
+      - name: Run the calendar specs (desktop and narrow viewport)
+        shell: pwsh
+        run: ./scripts/js-tests.ps1
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Docker: validate Compose, build the image (never pushed), inspect it, then run the real stack and test it:
+  # health, smoke test through the database, persistence across down/up, backup/restore, graceful shutdown.
+  # -------------------------------------------------------------------------------------------------------------------
+  docker:
+    name: Docker image and Compose stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SLOTWISE_VERSION: ci
+      COMPOSE_FILE: docker-compose.prod.yml
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env with a generated database password
+        run: |
+          chmod +x scripts/init-env.sh scripts/smoke.sh
+          ./scripts/init-env.sh
+
+      - name: Validate Compose files
+        run: |
+          docker compose version
+          docker compose -f docker-compose.yml config --quiet
+          docker compose -f docker-compose.prod.yml config --quiet
+          echo "Both Compose files are valid."
+          # a missing password must stop Compose instead of starting with a default
+          if SLOTWISE_DB_PASSWORD= docker compose --env-file /dev/null -f docker-compose.prod.yml config --quiet 2> compose-error.txt; then
+            echo "Compose accepted a missing SLOTWISE_DB_PASSWORD"; exit 1
+          fi
+          grep -q "SLOTWISE_DB_PASSWORD is required" compose-error.txt
+          echo "A missing password is refused with a clear message."
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: slotwise:ci
+          build-args: |
+            VERSION=ci
+            REVISION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Inspect the image
+        run: |
+          docker image ls slotwise:ci
+          echo "user: $(docker image inspect slotwise:ci --format '{{.Config.User}}')"
+          test "$(docker run --rm --entrypoint id slotwise:ci -u)" = "10001"
+          docker run --rm --entrypoint sh slotwise:ci -c '
+            if find / -xdev \( -name ".tools" -o -name "pg-demo" -o -name ".env" -o -name ".env.*" -o -name "mvnw" -o -name "pom.xml" \) 2>/dev/null | grep -q .; then
+              echo "forbidden file found in the runtime image"; exit 1; fi
+            if [ -e /root/.m2 ]; then echo "Maven repository found in the runtime image"; exit 1; fi
+            if command -v mvn >/dev/null || command -v javac >/dev/null; then echo "build tools found in the runtime image"; exit 1; fi
+            echo "no .tools, demo data, env files, Maven wrapper, pom, Maven or JDK compiler in the runtime image"'
+          docker image inspect slotwise:ci --format '{{json .Config.Env}}' | tee env.json
+          if grep -qi "password" env.json; then echo "a password variable is baked into the image"; exit 1; fi
+
+      - name: Start the stack and wait for both health checks
+        run: docker compose up -d --wait --wait-timeout 240
+
+      - name: Smoke test (health, security, end-to-end through PostgreSQL)
+        run: ./scripts/smoke.sh http://127.0.0.1:8080 --prod
+
+      - name: Data survives "down" and "up"
+        run: |
+          count() { docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "select count(*) from organizations"'; }
+          before="$(count)"; echo "organizations before: $before"; test "$before" -ge 1
+          docker compose down
+          docker compose up -d --wait --wait-timeout 240
+          after="$(count)"; echo "organizations after:  $after"
+          test "$before" = "$after"
+
+      # These are the commands documented in docs/deployment.md ("Back up and restore"), so the docs are tested too.
+      - name: Backup and restore round trip
+        run: |
+          docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc -f /tmp/slotwise.dump'
+          docker compose cp postgres:/tmp/slotwise.dump ./slotwise.dump
+          test -s slotwise.dump
+          # restore into a NEW database next to the original and compare
+          docker compose exec -T postgres sh -c 'createdb -U "$POSTGRES_USER" slotwise_restore'
+          docker compose cp ./slotwise.dump postgres:/tmp/restore.dump
+          docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d slotwise_restore --no-owner /tmp/restore.dump'
+          orig="$(docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "select count(*) from organizations"')"
+          rest="$(docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d slotwise_restore -tAc "select count(*) from organizations"')"
+          echo "original=$orig restored=$rest"; test "$orig" = "$rest"
+          # restore over the live database (the documented in-place procedure): stop the app, replace, start it again
+          docker compose stop app
+          docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner /tmp/restore.dump'
+          docker compose start app
+          docker compose up -d --wait --wait-timeout 240
+          after="$(docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "select count(*) from organizations"')"
+          echo "after in-place restore=$after"; test "$orig" = "$after"
+
+      - name: Readiness follows the database
+        run: |
+          docker compose stop postgres
+          for i in $(seq 1 20); do
+            code="$(curl -s --max-time 45 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/actuator/health/readiness)"
+            [ "$code" = "503" ] && break; sleep 3
+          done
+          echo "readiness while PostgreSQL is stopped: $code"; test "$code" = "503"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/actuator/health/liveness)" = "200"
+          docker compose start postgres
+          docker compose up -d --wait --wait-timeout 240
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/actuator/health/readiness)" = "200"
+
+      - name: Graceful shutdown
+        run: |
+          docker compose stop app
+          docker compose logs app > app-shutdown.log
+          grep -q "Commencing graceful shutdown" app-shutdown.log
+          grep -q "Graceful shutdown complete" app-shutdown.log
+
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          docker compose ps -a || true
+          docker compose logs --no-color > compose-logs.txt || true
+          docker compose logs --no-color --tail 200 || true
+
+      - name: Upload diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-diagnostics
+          path: |
+            compose-logs.txt
+            app-shutdown.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Tear down (removes the CI database volume)
+        if: always()
+        run: docker compose down -v

@@ -1,0 +1,8 @@
+# Local development: live template reloading and verbose application logging.
+spring:
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    com.slotwise: DEBUG

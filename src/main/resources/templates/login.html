@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body>
+<div class="sw-auth">
+    <aside th:replace="~{fragments/layout :: authAside('facade')}"></aside>
+    <main class="sw-auth-main" id="main">
+        <div class="sw-auth-card">
+            <a class="sw-brand sw-auth-mobile-brand" th:href="@{/}"><svg th:replace="~{fragments/layout :: brandMark}"></svg>SlotWise</a>
+            <h1>Sign in</h1>
+            <p class="sw-auth-lede">Welcome back. Pick up where you left off.</p>
+
+            <div class="alert alert-success d-flex gap-2" role="status" th:if="${param.registered}"><svg class="sw-i mt-1" aria-hidden="true"><use th:href="@{/images/icons.svg#check}"/></svg><span>Account created. Please sign in.</span></div>
+            <div class="alert alert-success d-flex gap-2" role="status" th:if="${param.logout}"><svg class="sw-i mt-1" aria-hidden="true"><use th:href="@{/images/icons.svg#check}"/></svg><span>You have been signed out.</span></div>
+            <div class="alert alert-warning d-flex gap-2" role="alert" th:if="${param.throttled}"><svg class="sw-i mt-1" aria-hidden="true"><use th:href="@{/images/icons.svg#alert}"/></svg><span>Too many sign-in attempts. Please wait a few minutes and try again.</span></div>
+            <div class="alert alert-danger d-flex gap-2" role="alert" th:if="${param.error}"><svg class="sw-i mt-1" aria-hidden="true"><use th:href="@{/images/icons.svg#alert}"/></svg><span>Invalid email or password.</span></div>
+
+            <form th:action="@{/login}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="sw-field">
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="username" placeholder="you@organization.com" required autofocus>
+                        <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#mail}"/></svg>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="sw-field">
+                        <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+                        <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#lock}"/></svg>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 py-2">Sign in</button>
+            </form>
+            <p class="sw-auth-foot">New to SlotWise? <a th:href="@{/register}" class="sw-link">Create an account</a></p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

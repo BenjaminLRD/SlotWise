@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Join waitlist')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main" style="max-width: 760px">
+    <a class="small sw-link" th:href="@{/resources/{id}/availability(id=${resource.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Availability of <span th:text="${resource.name}">Resource</span></a>
+    <h1 class="h3 mt-2 mb-3">Join the waitlist</h1>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <div class="alert alert-danger" role="alert" th:if="${error}">
+        <span th:text="${error}">Error</span>
+        <a class="sw-link ms-1" th:if="${#strings.contains(error, 'Book it instead')}" th:href="@{/resources/{id}/book(id=${resource.id}, date=${form.date})}">Go to booking</a>
+    </div>
+
+    <div class="sw-panel mb-4">
+        <h2 class="h6 text-uppercase sw-eyebrow">How it works</h2>
+        <ul class="small mb-0">
+            <li>Choose the exact time you want. It must be a time that is <em>already reserved</em>; if it is free, just book it.</li>
+            <li>You are <strong>not</strong> booked automatically. If the time frees up and you are first in line, it is held for you and you are notified.</li>
+            <li>You then have <span th:text="${offerMinutes}">10</span> minutes to accept; otherwise the offer expires and the next person is offered the time.</li>
+            <li>The same rules as a booking apply: duration, start grid, notice, how far ahead, opening hours and maintenance.</li>
+        </ul>
+    </div>
+
+    <div class="sw-panel">
+        <form th:action="@{/resources/{id}/waitlist/join(id=${resource.id})}" th:object="${form}" method="post" novalidate>
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" th:classappend="${#fields.hasErrors('date')} ? 'is-invalid'" th:field="*{date}" required>
+                <div class="invalid-feedback" th:errors="*{date}">Invalid</div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label for="start" class="form-label">From</label>
+                    <input type="time" class="form-control" th:classappend="${#fields.hasErrors('start')} ? 'is-invalid'" th:field="*{start}" required>
+                    <div class="invalid-feedback" th:errors="*{start}">Invalid</div>
+                </div>
+                <div class="col-6">
+                    <label for="end" class="form-label">Until</label>
+                    <input type="time" class="form-control" th:classappend="${#fields.hasErrors('end')} ? 'is-invalid'" th:field="*{end}" required>
+                    <div class="invalid-feedback" th:errors="*{end}">Invalid</div>
+                </div>
+            </div>
+            <p class="small text-secondary">Times are local to <span th:text="${timeZone}">UTC</span>. The request ends just before the “Until” time.</p>
+            <button type="submit" class="btn btn-success">Join the waitlist</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

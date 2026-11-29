@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="60" y="30" width="860" height="110" rx="8" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="490" y="60.0" font-size="22" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Web browser (members, managers, administrators)</text>
+<text x="490" y="89.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Thymeleaf-rendered pages  ·  Bootstrap 5.3.8 (webjar)  ·  calendar.js  ·  campus-map.js  ·  slotwise.js</text>
+<text x="490" y="116.3" font-size="15" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Same-origin only: no CDN, no inline script (Content-Security-Policy)</text>
+<rect x="980" y="30" width="460" height="110" rx="8" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1210" y="60.0" font-size="22" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">REST clients / Swagger UI</text>
+<text x="1210" y="91.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">JSON under /api/v1  (springdoc OpenAPI,</text>
+<text x="1210" y="115.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">disabled by the prod profile)</text>
+<rect x="60" y="190" width="1380" height="112" rx="8" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="750" y="218.0" font-size="22" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Spring Security filter chain  (com.slotwise.security)</text>
+<text x="750" y="247.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">server-side session cookie SLOTWISE_SESSION  ·  CSRF on every state-changing request  ·  BCrypt (strength 12)</text>
+<text x="750" y="273.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">LoginThrottle  ·  ActiveAccountFilter  ·  security headers (CSP, Referrer-Policy, Permissions-Policy)</text>
+<polyline points="490.0,140.0 490.0,179.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="490.0,190.0 484.6,178.0 495.4,178.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polyline points="1210.0,140.0 1210.0,179.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1210.0,190.0 1204.6,178.0 1215.4,178.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<rect x="60" y="352" width="680" height="100" rx="8" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="400" y="378.4" font-size="20" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Page controllers  (com.slotwise.web)</text>
+<text x="400" y="407.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Thymeleaf views, form binding, flash messages,</text>
+<text x="400" y="429.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">WebExceptionHandler (error page)</text>
+<rect x="760" y="352" width="680" height="100" rx="8" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1100" y="378.4" font-size="20" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">REST controllers  (/api/v1/...)</text>
+<text x="1100" y="407.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">JSON DTOs, Bean Validation, Idempotency-Key header,</text>
+<text x="1100" y="429.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">ApiExceptionHandler (RFC 9457 problem documents)</text>
+<polyline points="400.0,302.0 400.0,341.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="400.0,352.0 394.6,340.0 405.4,340.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polyline points="1100.0,302.0 1100.0,341.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1100.0,352.0 1094.6,340.0 1105.4,340.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<rect x="60" y="502" width="1130" height="290" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="625" y="528.4" font-size="20" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Service layer  —  @Service / @Transactional / @PreAuthorize (orgAccess, resourceAccess)</text>
+<rect x="85" y="548" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="211.0" y="572.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Identity</text>
+<text x="211.0" y="600.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">users, registration,</text>
+<text x="211.0" y="621.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">password policy</text>
+<rect x="352" y="548" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="478.0" y="572.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Organization</text>
+<text x="478.0" y="600.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">organizations,</text>
+<text x="478.0" y="621.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">memberships, roles</text>
+<rect x="619" y="548" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="745.0" y="572.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Resource</text>
+<text x="745.0" y="600.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">resources, schedules,</text>
+<text x="745.0" y="621.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">maintenance, availability</text>
+<rect x="886" y="548" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="1012.0" y="572.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Reservation</text>
+<text x="1012.0" y="600.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">booking, cancellation,</text>
+<text x="1012.0" y="621.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">policies, idempotency</text>
+<rect x="85" y="664" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="211.0" y="688.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Waitlist</text>
+<text x="211.0" y="716.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">FIFO queue, offers,</text>
+<text x="211.0" y="737.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">promotion engine</text>
+<rect x="352" y="664" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="478.0" y="688.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Notification</text>
+<text x="478.0" y="716.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">in-app</text>
+<text x="478.0" y="737.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">notifications</text>
+<rect x="619" y="664" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="745.0" y="688.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Analytics</text>
+<text x="745.0" y="716.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">reports,</text>
+<text x="745.0" y="737.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">CSV export</text>
+<rect x="886" y="664" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="1012.0" y="688.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Campus</text>
+<text x="1012.0" y="716.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">campus pages, map,</text>
+<text x="1012.0" y="737.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">opt-in Thapar seed</text>
+<rect x="1230" y="502" width="210" height="160" rx="8" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1335" y="528.4" font-size="20" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Common</text>
+<text x="1335" y="555.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">ApplicationException</text>
+<text x="1335" y="577.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">family (400/404/409/422)</text>
+<text x="1335" y="599.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">ProductionSafetyCheck</text>
+<text x="1335" y="621.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">PageResponse, DatabaseErrors</text>
+<rect x="1230" y="690" width="210" height="102" rx="8" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1335" y="716.8" font-size="18" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistWorker</text>
+<text x="1335" y="741.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">@Scheduled sweep,</text>
+<text x="1335" y="761.5" font-size="14" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">every 30 s (default)</text>
+<polyline points="1230.0,741.0 1200.8,741.0" fill="none" stroke="#6B7785" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1190.0,741.0 1202.0,735.6 1202.0,746.4" fill="#6B7785" stroke="#6B7785" stroke-width="1.5"/>
+<polyline points="400.0,452.0 400.0,491.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="400.0,502.0 394.6,490.0 405.4,490.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polyline points="1100.0,452.0 1100.0,491.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1100.0,502.0 1094.6,490.0 1105.4,490.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<rect x="60" y="842" width="780" height="70" rx="8" fill="#F1E9FA" stroke="#6B4BA1" stroke-width="2"/>
+<text x="450" y="867.6" font-size="19" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Spring Data JPA repositories  ·  Hibernate 7 (ddl-auto = validate)</text>
+<text x="450" y="895.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">pessimistic row locks (SELECT … FOR UPDATE)  ·  Specifications  ·  HikariCP</text>
+<polyline points="450.0,802.8 450.0,831.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.0,842.0 444.6,830.0 455.4,830.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polygon points="450.0,792.0 455.4,804.0 444.6,804.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<rect x="900" y="842" width="540" height="70" rx="8" fill="#F1E9FA" stroke="#6B4BA1" stroke-width="2"/>
+<text x="1170" y="867.6" font-size="19" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Flyway migrations V1 – V6 (run at start-up)</text>
+<text x="1170" y="895.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">owns the schema; Hibernate only verifies it</text>
+<rect x="60" y="972" width="1380" height="70" rx="8" fill="#FFFFFF" stroke="#6B4BA1" stroke-width="2.5"/>
+<text x="750" y="998.4" font-size="20" fill="#6B4BA1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">PostgreSQL 17  —  integrity enforced in the database</text>
+<text x="750" y="1024.3" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">exclusion constraint ex_reservations_no_overlap (btree_gist, tstzrange)  ·  CHECK / UNIQUE / composite foreign keys  ·  partial indexes</text>
+<polyline points="450.0,922.8 450.0,961.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.0,972.0 444.6,960.0 455.4,960.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polygon points="450.0,912.0 455.4,924.0 444.6,924.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+<polyline points="1170.0,912.0 1170.0,961.2" fill="none" stroke="#44546A" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1170.0,972.0 1164.6,960.0 1175.4,960.0" fill="#44546A" stroke="#44546A" stroke-width="2"/>
+</svg>

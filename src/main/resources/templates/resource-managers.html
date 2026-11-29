@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Managers')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-3" th:text="${resource.name}">Resource</h1>
+    <ul th:replace="~{fragments/layout :: resourceTabs('managers')}"></ul>
+
+    <div class="sw-panel mb-4" th:if="${isAdmin}">
+        <h2 class="h6 text-uppercase sw-eyebrow">Assign a manager</h2>
+        <p class="small text-secondary" th:if="${eligible != null and eligibleTotal > eligible.size()}">Showing the first <span th:text="${eligible.size()}">100</span> of <span th:text="${eligibleTotal}">250</span> eligible members, by name.</p>
+        <p class="small text-secondary" th:if="${#lists.isEmpty(eligible)}">
+            No eligible members. Only active members with the RESOURCE_MANAGER role can be assigned; set roles on the
+            <a class="sw-link" th:href="@{/organizations/{id}/members(id=${organization.id})}">members page</a>.
+        </p>
+        <form th:unless="${#lists.isEmpty(eligible)}" th:action="@{/resources/{id}/managers(id=${resource.id})}" method="post" class="row g-2">
+            <div class="col-md-9">
+                <select name="userId" class="form-select" aria-label="Member" required>
+                    <option value="" selected disabled>Choose a member…</option>
+                    <option th:each="m : ${eligible}" th:value="${m.userId}" th:text="${m.fullName} + ' (' + ${m.email} + ')'">Name</option>
+                </select>
+            </div>
+            <div class="col-md-3"><button type="submit" class="btn btn-success w-100">Assign</button></div>
+        </form>
+    </div>
+
+    <div class="sw-panel">
+        <h2 class="h6 text-uppercase sw-eyebrow">Assigned managers</h2>
+        <div class="text-secondary" th:if="${#lists.isEmpty(managerList)}">No managers assigned. Administrators can always manage this resource.</div>
+        <div class="table-responsive" th:unless="${#lists.isEmpty(managerList)}">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Manager</th><th>Standing</th><th class="text-end" th:if="${isAdmin}">Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${managerList}">
+                    <td><div th:text="${m.fullName}">Name</div><div class="small text-secondary" th:text="${m.email}">email</div></td>
+                    <td>
+                        <span class="sw-status sw-status-active" th:if="${m.effective}">Active</span>
+                        <span class="sw-status sw-status-warn" th:unless="${m.effective}" title="The member is inactive or no longer a RESOURCE_MANAGER">No effect</span>
+                    </td>
+                    <td class="text-end" th:if="${isAdmin}">
+                        <form th:action="@{/resources/{r}/managers/{u}/remove(r=${resource.id},u=${m.userId})}" method="post" class="m-0">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

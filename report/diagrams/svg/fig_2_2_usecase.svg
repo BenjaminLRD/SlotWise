@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1290" viewBox="0 0 1150 1290" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="260" y="20" width="860" height="1250" rx="10" fill="#FCFDFE" stroke="#6B7785" stroke-width="2"/>
+<text x="690" y="47.2" font-size="21" fill="#6B7785" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">SlotWise (within one organization)</text>
+<text x="690" y="78.3" font-size="15" fill="#2F5D9B" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Member use cases (every active member; managers and administrators inherit them)</text>
+<ellipse cx="110" cy="250" rx="16" ry="16" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2.5"/>
+<polyline points="110.0,266.0 110.0,312.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="82.0,282.0 138.0,282.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,312.0 88.0,350.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,312.0 132.0,350.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="110" y="371.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Member</text>
+<text x="110" y="391.5" font-size="14" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">role USER</text>
+<ellipse cx="690" cy="104" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="108.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Register / sign in / sign out</text>
+<polyline points="140.0,282.0 448.0,104.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="156" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="160.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Browse resources and filters</text>
+<polyline points="140.0,282.0 448.0,156.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="208" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="212.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">View availability and calendar</text>
+<polyline points="140.0,282.0 448.0,208.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="260" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="264.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Book a reservation</text>
+<polyline points="140.0,282.0 448.0,260.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="312" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="316.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Cancel own reservation</text>
+<polyline points="140.0,282.0 448.0,312.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="364" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="368.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Join a waitlist for a taken time</text>
+<polyline points="140.0,282.0 448.0,364.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="416" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="420.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Accept or decline a waitlist offer</text>
+<polyline points="140.0,282.0 448.0,416.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="468" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="472.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Read notifications</text>
+<polyline points="140.0,282.0 448.0,468.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="520" rx="250" ry="21" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="1.8"/>
+<text x="690" y="524.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">View campus facilities and map</text>
+<polyline points="140.0,282.0 448.0,520.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="690" y="564.3" font-size="15" fill="#2E7D4F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Resource manager use cases (only for resources the manager is assigned to)</text>
+<ellipse cx="110" cy="600" rx="16" ry="16" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2.5"/>
+<polyline points="110.0,616.0 110.0,662.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="82.0,632.0 138.0,632.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,662.0 88.0,700.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,662.0 132.0,700.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="110" y="721.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Resource manager</text>
+<text x="110" y="741.5" font-size="14" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">role RESOURCE_MANAGER</text>
+<ellipse cx="690" cy="590" rx="250" ry="21" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="690" y="594.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Edit weekly schedule of a managed resource</text>
+<polyline points="140.0,632.0 448.0,590.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="642" rx="250" ry="21" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="690" y="646.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Schedule and cancel maintenance periods</text>
+<polyline points="140.0,632.0 448.0,642.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="694" rx="250" ry="21" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="690" y="698.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">View reservations and waitlist of a managed resource</text>
+<polyline points="140.0,632.0 448.0,694.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="746" rx="250" ry="21" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="1.8"/>
+<text x="690" y="750.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">View analytics of managed resources</text>
+<polyline points="140.0,632.0 448.0,746.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="690" y="824.3" font-size="15" fill="#B7791F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Administrator use cases (whole organization)</text>
+<ellipse cx="110" cy="940" rx="16" ry="16" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2.5"/>
+<polyline points="110.0,956.0 110.0,1002.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="82.0,972.0 138.0,972.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,1002.0 88.0,1040.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.0,1002.0 132.0,1040.0" fill="none" stroke="#1B2A41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="110" y="1061.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Administrator</text>
+<text x="110" y="1081.5" font-size="14" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">role ADMIN</text>
+<ellipse cx="690" cy="850" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="854.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Manage members and roles</text>
+<polyline points="140.0,972.0 448.0,850.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="902" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="906.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Create resources and change their status</text>
+<polyline points="140.0,972.0 448.0,902.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="954" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="958.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Assign resource managers</text>
+<polyline points="140.0,972.0 448.0,954.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="1006" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="1010.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Configure the reservation policy</text>
+<polyline points="140.0,972.0 448.0,1006.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="1058" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="1062.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Organization analytics and CSV export</text>
+<polyline points="140.0,972.0 448.0,1058.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="690" cy="1110" rx="250" ry="21" fill="#FFF4D6" stroke="#B7791F" stroke-width="1.8"/>
+<text x="690" y="1114.8" font-size="15" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Cancel any reservation (no cutoff)</text>
+<polyline points="140.0,972.0 448.0,1110.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="110.0,922.0 110.0,774.4" fill="none" stroke="#1B2A41" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="110.0,760.0 117.2,774.4 102.8,774.4" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2"/>
+<text x="122" y="850.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">is a</text>
+<polyline points="110.0,592.0 110.0,426.4" fill="none" stroke="#1B2A41" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="110.0,412.0 117.2,426.4 102.8,426.4" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2"/>
+<text x="122" y="510.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">is a</text>
+<polyline points="285.0,1243.0 345.0,1243.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="355" y="1244.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">association</text>
+<polyline points="460.0,1243.0 505.6,1243.0" fill="none" stroke="#1B2A41" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="520.0,1243.0 505.6,1250.2 505.6,1235.8" fill="#FFFFFF" stroke="#1B2A41" stroke-width="2"/>
+<text x="535" y="1244.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">generalisation (a higher role may do what a lower role may)</text>
+</svg>

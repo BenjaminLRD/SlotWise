@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Availability')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${resource.name}">Resource</h1>
+            <span th:replace="~{fragments/layout :: statusBadge(${resource.status})}"></span>
+        </div>
+    </div>
+    <ul th:replace="~{fragments/layout :: resourceTabs('availability')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <form method="get" th:action="@{/resources/{id}/availability(id=${resource.id})}" class="d-flex flex-wrap gap-2 align-items-end mb-4">
+        <div>
+            <label for="date" class="form-label small mb-1">Date (<span th:text="${availability.timeZone}">UTC</span>)</label>
+            <input type="date" id="date" name="date" class="form-control form-control-sm" th:value="${availability.date}" min="2000-01-01" max="2100-12-31">
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-emerald">Show</button>
+    </form>
+
+    <h2 class="h5 mb-3">
+        <span th:text="${#strings.capitalize(#strings.toLowerCase(availability.dayOfWeek.name()))}">Monday</span>
+        <span th:text="${availability.date}">2026-01-01</span>
+    </h2>
+
+    <div class="alert alert-warning" th:if="${availability.unavailableReason != null and availability.unavailableReason.name() == 'RESOURCE_UNDER_MAINTENANCE'}">The resource is under maintenance and unavailable.</div>
+    <div class="alert alert-secondary" th:if="${availability.unavailableReason != null and availability.unavailableReason.name() == 'CLOSED'}">Closed on this day.</div>
+    <div class="alert alert-warning" th:if="${availability.unavailableReason != null and availability.unavailableReason.name() == 'MAINTENANCE_PERIOD'}">Unavailable all day because of maintenance.</div>
+
+    <div class="alert alert-warning" th:if="${availability.unavailableReason != null and availability.unavailableReason.name() == 'FULLY_BOOKED'}">Fully booked on this day.</div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="sw-panel h-100">
+                <h3 class="h6 text-uppercase sw-eyebrow">Opening hours</h3>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(availability.operatingHours)}">Closed</div>
+                <ul class="list-unstyled mb-0">
+                    <li th:each="w : ${availability.operatingHours}" th:text="${#temporals.format(w.start, 'HH:mm')} + ' – ' + ${#temporals.format(w.end, 'HH:mm')}">09:00 – 18:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sw-panel h-100">
+                <h3 class="h6 text-uppercase sw-eyebrow">Maintenance</h3>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(availability.maintenance)}">None</div>
+                <ul class="list-unstyled mb-0">
+                    <li th:each="m : ${availability.maintenance}" class="mb-1">
+                        <span th:text="${#temporals.format(m.startsAtLocal, 'MM-dd HH:mm')} + ' → ' + ${#temporals.format(m.endsAtLocal, 'MM-dd HH:mm')}">range</span>
+                        <div class="small text-secondary" th:if="${m.reason != null}" th:text="${m.reason}">reason</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sw-panel h-100">
+                <h3 class="h6 text-uppercase sw-eyebrow">Reserved</h3>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(availability.reserved)}">None</div>
+                <ul class="list-unstyled mb-0">
+                    <li th:each="w : ${availability.reserved}" class="mb-2">
+                        <span th:text="${#temporals.format(w.start, 'HH:mm')} + ' – ' + ${#temporals.format(w.end, 'HH:mm')}">10:00 – 11:00</span>
+                        <a class="d-block small sw-link" th:if="${resource.status.name() == 'ACTIVE'}"
+                           th:href="@{/resources/{id}/waitlist/join(id=${resource.id}, date=${availability.date}, start=${#temporals.format(w.start, 'HH:mm')}, end=${#temporals.format(w.end, 'HH:mm')})}">Join the waitlist</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sw-panel sw-panel-accent h-100">
+                <h3 class="h6 text-uppercase sw-eyebrow">Available</h3>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(availability.available)}">Nothing available</div>
+                <ul class="list-unstyled mb-0">
+                    <li th:each="w : ${availability.available}" class="fw-semibold" th:text="${#temporals.format(w.start, 'HH:mm')} + ' – ' + ${#temporals.format(w.end, 'HH:mm')}">09:00 – 12:00</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <p class="small text-secondary mb-0">All times are local to <span th:text="${availability.timeZone}">UTC</span>. Confirmed reservations are subtracted.</p>
+        <a class="btn btn-success sw-book-action" role="button" th:href="@{/resources/{id}/book(id=${resource.id}, date=${availability.date})}">Book a time</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

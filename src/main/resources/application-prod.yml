@@ -1,0 +1,40 @@
+# Production hardening. Every secret must be provided through the environment.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true # session cookies are only ever sent over HTTPS
+
+  # The documented production topology is a TLS reverse proxy in front of the application. Without this, every request
+  # would appear to come from the proxy's own address, which breaks everything that needs the real client address (the
+  # sign-in throttle first of all: all users would share one address-wide allowance).
+  #
+  # Tomcat's RemoteIpValve ("native") replaces the request's remote address and scheme from X-Forwarded-For / -Proto, but
+  # ONLY when the TCP peer is one of the trusted proxy addresses below. A request from any other peer keeps its own
+  # address and its forwarded headers are ignored, so a client that reaches the application directly cannot choose the
+  # address it is counted under. Within a trusted proxy's header the valve reads from the right and stops at the first
+  # address that is not a trusted proxy, so entries a client put at the left of the header are ignored too.
+  #
+  # Default: loopback only, i.e. a proxy on the same host (nginx, Caddy) connecting to 127.0.0.1. Set
+  # SLOTWISE_TRUSTED_PROXIES (a regular expression over the peer's textual address) to your proxy's address when it connects
+  # from elsewhere. docker-compose.prod.yml sets the Docker bridge gateway for its published-on-127.0.0.1 topology.
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      internal-proxies: '${SLOTWISE_TRUSTED_PROXIES:127\.0\.0\.1|::1|0:0:0:0:0:0:0:1}'
+
+slotwise:
+  campus:
+    thapar-demo:
+      enabled: false # demonstration data is never created in production (ProductionSafetyCheck also refuses the override)
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.slotwise: INFO

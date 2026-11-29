@@ -1,0 +1,106 @@
+# Base configuration shared by every profile.
+# Secrets and environment-specific values come from environment variables (see .env.example).
+# For local development a git-ignored ".env" file in the working directory is also read.
+
+spring:
+  application:
+    name: slotwise
+  profiles:
+    default: dev
+  config:
+    import: "optional:file:.env[.properties]"
+  autoconfigure:
+    # No in-memory user with a generated password: authentication arrives with the identity module.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${SLOTWISE_DB_URL:jdbc:postgresql://localhost:5432/slotwise}
+    username: ${SLOTWISE_DB_USER:slotwise}
+    password: ${SLOTWISE_DB_PASSWORD} # required; deliberately has no default
+    hikari:
+      maximum-pool-size: ${SLOTWISE_DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only verifies it
+    # Deliberately no hibernate.jdbc.time_zone: that setting shifts java.time.LocalTime values (the weekly
+    # opening hours, stored in `time` columns) by the JVM's UTC offset. Instants are written to timestamptz
+    # as UTC regardless of any JVM or JDBC time zone, so nothing else needs it.
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  lifecycle:
+    # With server.shutdown=graceful: on SIGTERM the server stops accepting new requests (readiness goes OUT_OF_SERVICE)
+    # and in-flight requests get this long to finish. Keep it below the container's stop grace period.
+    timeout-per-shutdown-phase: 30s
+  mvc:
+    problemdetails:
+      enabled: true
+  thymeleaf:
+    cache: true
+
+server:
+  port: ${SLOTWISE_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: SLOTWISE_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${SLOTWISE_COOKIE_SECURE:false} # forced to true in the prod profile
+
+logging:
+  level:
+    # Hibernate logs every failed statement with the database's own message, which quotes the offending values
+    # ("Detail: Key (email)=(alice@example.com) already exists"). That would put personal data in the log. The
+    # application logs value-free diagnostics itself (SQLSTATE and constraint name, see DatabaseErrors).
+    org.hibernate.orm.jdbc.error: "OFF"                         # Hibernate 6.x/7 logger for failed statements
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"     # older name, kept for safety
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        # Liveness = "the process is alive" (never depends on the database: a database outage must not restart the app).
+        # Readiness = "send me traffic": the application state AND a working database connection. Spring Boot's
+        # default readiness group ignores the database, which would report a database-less instance as ready.
+        readiness:
+          include: readinessState,db
+  info:
+    build:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+slotwise:
+  campus:
+    thapar-demo:
+      # Optional Thapar Institute demonstration organization (docs/thapar-campus-inventory.md). OFF unless you set
+      # SLOTWISE_CAMPUS_THAPAR_DEMO_ENABLED=true for that start; the prod profile refuses to start with it on.
+      enabled: ${SLOTWISE_CAMPUS_THAPAR_DEMO_ENABLED:false}
+  waitlist:
+    # How long an offered user has to accept (1 minute to 24 hours). Spring's relaxed binding also accepts the
+    # long-standing SLOTWISE_WAITLIST_OFFERDURATION (it wins over this file); SLOTWISE_WAITLIST_OFFER_DURATION is the
+    # readable alias, kept next to it for backward compatibility.
+    offer-duration: ${SLOTWISE_WAITLIST_OFFER_DURATION:PT10M}
+    max-active-per-user: 5      # active waiting/offered entries per user and resource
+    worker:
+      enabled: true             # the scheduled sweep that expires offers and serves the queue
+      interval: PT30S

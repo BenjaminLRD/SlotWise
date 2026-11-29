@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Calendar')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${resource.name}">Resource</h1>
+            <span th:replace="~{fragments/layout :: statusBadge(${resource.status})}"></span>
+        </div>
+    </div>
+    <ul th:replace="~{fragments/layout :: resourceTabs('calendar')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <div id="sw-cal" class="sw-cal"
+         th:data-simulated="${simulated} ? 'true'"
+         th:attr="data-calendar-url=@{/api/v1/resources/{id}/calendar(id=${resource.id})},data-policy-url=@{/api/v1/resources/{id}/reservation-policy(id=${resource.id})},data-book-url=@{/api/v1/reservations},data-confirm-url=@{/reservations/},data-resource-id=${resource.id},data-resource-name=${resource.name},data-initial-date=${initialDate},data-csrf=${_csrf != null ? _csrf.token : ''},data-csrf-header=${_csrf != null ? _csrf.headerName : 'X-CSRF-TOKEN'}">
+
+        <div class="sw-cal-toolbar">
+            <div class="sw-cal-nav" role="group" aria-label="Week navigation">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-cal-action="prev" aria-label="Previous week">
+                    <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg><span class="d-none d-sm-inline"> Previous</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-cal-action="today">Today</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-cal-action="next" aria-label="Next week">
+                    <span class="d-none d-sm-inline">Next </span><svg class="sw-i sw-flip" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg>
+                </button>
+            </div>
+            <h2 class="sw-cal-range h5 mb-0" data-cal="range" aria-live="polite">&nbsp;</h2>
+            <form class="sw-cal-jump" data-cal="jump" novalidate>
+                <label for="cal-date" class="form-label small mb-0">Go to date</label>
+                <input type="date" id="cal-date" data-cal="date" class="form-control form-control-sm" required>
+                <button type="submit" class="btn btn-sm btn-outline-emerald">Go</button>
+            </form>
+        </div>
+        <p class="small text-danger mb-2" data-cal="jump-error" role="alert" hidden></p>
+        <p class="sw-cal-zone">
+            <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#globe}"/></svg>
+            <span class="visually-hidden">Time zone: </span><strong data-cal="zone">Resource time zone</strong>
+            <span class="sw-cal-zone-note">the resource&rsquo;s own clock, not your device&rsquo;s</span>
+        </p>
+        <p class="sw-cal-banner is-info" data-cal="dst" role="status" hidden></p>
+        <div class="sw-cal-banner" data-cal="banner" role="status" hidden></div>
+
+        <ul class="sw-cal-legend list-unstyled" aria-label="Legend">
+            <li><span class="sw-cal-key is-free" aria-hidden="true"></span>Available (select a time)</li>
+            <li><span class="sw-cal-key is-booked" aria-hidden="true"></span>Booked</li>
+            <li><span class="sw-cal-key is-maint" aria-hidden="true"></span>Maintenance</li>
+            <li><span class="sw-cal-key is-closed" aria-hidden="true"></span>Closed</li>
+            <li><span class="sw-cal-key is-off" aria-hidden="true"></span>Not bookable (past or too soon)</li>
+            <li><span class="sw-cal-key is-sel" aria-hidden="true"></span>Your selection</li>
+        </ul>
+
+        <div class="sw-cal-layout">
+            <div class="sw-cal-main">
+                <div class="sw-cal-state is-loading" data-cal="state" role="status"><span class="sw-cal-spinner"></span><span>Loading availability&hellip;</span></div>
+                <div class="sw-cal-daytabs" data-cal="tabs" role="group" aria-label="Choose a day"></div>
+                <div class="sw-cal-gridwrap" data-cal="gridwrap" aria-busy="true">
+                    <div class="sw-cal-grid" data-cal="grid" role="group" aria-label="Weekly calendar. Arrow keys move between available times; Enter selects." hidden></div>
+                </div>
+                <noscript>
+                    <p class="alert alert-secondary d-flex flex-wrap align-items-center justify-content-between gap-3">The interactive calendar needs JavaScript. You can still use the booking form.
+                        <a class="btn btn-success sw-book-action" role="button" th:href="@{/resources/{id}/book(id=${resource.id})}">Book a time</a></p>
+                </noscript>
+            </div>
+
+            <aside class="sw-cal-panel sw-panel" data-cal="panel" aria-labelledby="cal-panel-title">
+                <h2 class="h6 text-uppercase sw-eyebrow" id="cal-panel-title" th:text="${@resourceNotices.isSimulated(resource.category)} ? 'Your simulated request' : 'Your booking'">Your booking</h2>
+                <p class="small text-secondary" data-cal="hint">Select an available time on the calendar to start a booking.</p>
+                <div data-cal="summary" hidden>
+                    <dl class="sw-cal-sum">
+                        <dt>Resource</dt><dd data-cal="sum-resource"></dd>
+                        <dt>Date</dt><dd data-cal="sum-date"></dd>
+                        <dt>Starts</dt><dd data-cal="sum-start"></dd>
+                        <dt>Ends</dt><dd data-cal="sum-end"></dd>
+                        <dt>Time zone</dt><dd data-cal="sum-zone"></dd>
+                    </dl>
+                    <label for="cal-duration" class="form-label small mb-1">Duration</label>
+                    <select id="cal-duration" class="form-select form-select-sm mb-3" data-cal="duration"></select>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-success sw-btn-spin flex-grow-1" data-cal="confirm" data-cal-action="confirm" th:text="${@resourceNotices.isSimulated(resource.category)} ? 'Submit simulated request' : 'Confirm booking'">Confirm booking</button>
+                        <button type="button" class="btn btn-outline-secondary" data-cal="clear" data-cal-action="clear">Clear</button>
+                    </div>
+                </div>
+                <div class="alert alert-danger small my-3" data-cal="message" role="alert" tabindex="-1" hidden></div>
+                <p class="small text-secondary mt-3 mb-0" data-cal="policy"></p>
+                <p class="small text-secondary mt-2 mb-0">The server checks every booking again, so a time that was just taken is refused politely.
+                    <a class="sw-link" th:href="@{/resources/{id}/book(id=${resource.id})}">Use the classic form</a></p>
+            </aside>
+        </div>
+        <p class="visually-hidden" data-cal="title-sub"></p>
+        <div class="visually-hidden" data-cal="live" aria-live="polite" role="status"></div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/calendar.js}"></script>
+</body>
+</html>

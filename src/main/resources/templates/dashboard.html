@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container" id="main">
+    <section class="sw-banner" th:classappend="${campusPhotos != null and campusPhotos.contains('courtyard')} ? 'sw-photo sw-photo-courtyard'">
+        <div class="sw-page-head">
+            <div>
+                <h1>Welcome, <span th:text="${currentUser}">Name</span></h1>
+                <p class="sw-page-sub">Your organizations and shortcuts to what you do most.</p>
+            </div>
+            <a class="btn btn-success" th:href="@{/organizations/new}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#plus}"/></svg>New organization</a>
+        </div>
+    </section>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><a class="sw-panel d-flex align-items-center gap-3" th:href="@{/reservations}"><span class="sw-feature-icon mb-0"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#calendar}"/></svg></span><span><strong class="d-block">My reservations</strong><span class="small text-secondary">Upcoming, past and cancelled</span></span></a></div>
+        <div class="col-md-4"><a class="sw-panel d-flex align-items-center gap-3" th:href="@{/waitlist}"><span class="sw-feature-icon mb-0"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#list}"/></svg></span><span><strong class="d-block">My waitlist</strong><span class="small text-secondary">Waiting times and offers</span></span></a></div>
+        <div class="col-md-4"><a class="sw-panel d-flex align-items-center gap-3" th:href="@{/notifications}"><span class="sw-feature-icon mb-0"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#bell}"/></svg></span><span><strong class="d-block">Notifications</strong><span class="small text-secondary"><span th:text="${unreadNotifications}">0</span> unread</span></span></a></div>
+    </div>
+
+    <div class="sw-section-title"><span>Your organizations</span></div>
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(memberships)}">
+        You are not a member of any organization yet. Create one to get started; you become its administrator.
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 col-xl-4" th:each="m : ${memberships}">
+            <div class="sw-panel h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <span class="sw-feature-icon mb-0"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#building}"/></svg></span>
+                    <span class="sw-status" th:text="${m.role}">USER</span>
+                </div>
+                <h2 class="sw-card-title" th:text="${m.organizationName}">Organization</h2>
+                <p class="small text-secondary mb-4" th:text="${m.organizationSlug}">slug</p>
+                <div th:if="${m.status.name() == 'ACTIVE'}" class="d-flex gap-2 mt-auto">
+                    <a class="btn btn-sm btn-success" th:href="@{/organizations/{id}/resources(id=${m.organizationId})}">Resources</a>
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/organizations/{id}(id=${m.organizationId})}">Open</a>
+                </div>
+                <span th:unless="${m.status.name() == 'ACTIVE'}" class="small text-warning mt-auto">Membership inactive</span>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Resources')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-4">
+        <h1 class="h3 mb-0">Resources</h1>
+        <a th:if="${isAdmin}" class="btn btn-success" th:href="@{/organizations/{id}/resources/new(id=${organization.id})}">New resource</a>
+    </div>
+
+    <form method="get" th:action="@{/organizations/{id}/resources(id=${organization.id})}" class="sw-panel mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-6 col-md-3">
+                <label for="category" class="form-label small">Category</label>
+                <input id="category" name="category" list="category-list" class="form-control form-control-sm" th:value="${fCategory}" maxlength="50">
+                <datalist id="category-list"><option th:each="c : ${categories}" th:value="${c}"></option></datalist>
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="location" class="form-label small">Location</label>
+                <input id="location" name="location" class="form-control form-control-sm" th:value="${fLocation}" maxlength="120">
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="minCapacity" class="form-label small">Min. capacity</label>
+                <input id="minCapacity" name="minCapacity" type="number" min="1" class="form-control form-control-sm" th:value="${fMinCapacity}">
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="status" class="form-label small">Status</label>
+                <select id="status" name="status" class="form-select form-select-sm">
+                    <option value="">Any</option>
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(), '_', ' ')}" th:selected="${s == fStatus}">ACTIVE</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-2 d-flex gap-2 align-items-center">
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="manageable" name="manageable" value="true" th:checked="${fManageable}">
+                    <label class="form-check-label small" for="manageable">I manage</label>
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-emerald ms-auto">Filter</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(result.content)}">
+        No resources match. <span th:if="${isAdmin}">Create the first one with “New resource”.</span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-xl-4" th:each="r : ${result.content}">
+            <div class="sw-panel h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <h2 class="h6 mb-0"><a class="sw-link" th:href="@{/resources/{id}(id=${r.id})}" th:text="${r.name}">Name</a></h2>
+                    <span th:replace="~{fragments/layout :: statusBadge(${r.status})}"></span>
+                </div>
+                <div class="small text-secondary mb-2">
+                    <span th:text="${r.category}">Category</span>
+                    <span th:if="${r.location != null}"> &middot; <span th:text="${r.location}">Room</span></span>
+                    &middot; capacity <span th:text="${r.capacity}">10</span>
+                </div>
+                <p class="small mb-3" th:if="${r.description != null}" th:text="${r.description}">Description</p>
+                <div class="mt-auto d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-outline-emerald" th:href="@{/resources/{id}/availability(id=${r.id})}">Availability</a>
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/resources/{id}(id=${r.id})}">Details</a>
+                    <a th:if="${r.canManage}" class="btn btn-sm btn-outline-secondary" th:href="@{/resources/{id}/schedule(id=${r.id})}">Manage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${result}, @{/organizations/{id}/resources(id=${organization.id}, category=${fCategory}, location=${fLocation}, minCapacity=${fMinCapacity}, status=${fStatus}, manageable=${fManageable})}, 'resources')}"></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

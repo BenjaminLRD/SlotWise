@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlotWise calendar spec</title>
+<link rel="stylesheet" href="../../main/resources/static/css/slotwise.css">
+<style>
+    /* the spec page does not load Bootstrap: just the two utilities the calendar relies on */
+    [hidden] { display: none !important; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    body { margin: 0; padding: 12px; background: #08161f; color: #eef5f8; font: 14px/1.4 system-ui, sans-serif; }
+    #results li { list-style: none; } #results .pass { color: #5fd6a0; } #results .fail { color: #f47c7c; font-weight: 700; }
+    #stage { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1 style="font-size:1rem">SlotWise calendar spec</h1>
+<ul id="results" style="padding:0"></ul>
+<pre id="summary">RUNNING</pre>
+<div id="stage"></div>
+<script src="../../main/resources/static/js/calendar.js"></script>
+<script src="calendar.spec.js"></script>
+</body>
+</html>

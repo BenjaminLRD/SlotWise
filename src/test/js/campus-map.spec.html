@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlotWise campus map spec</title>
+<link rel="stylesheet" href="../../main/resources/static/css/slotwise.css">
+<style>
+    [hidden] { display: none !important; }
+    .sw-marker-dot { transition: none !important; }
+    body { margin: 0; padding: 12px; background: #08161f; color: #eef5f8; font: 14px/1.4 system-ui, sans-serif; }
+    #results li { list-style: none; } #results .pass { color: #5fd6a0; } #results .fail { color: #f47c7c; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1 style="font-size:1rem">SlotWise campus map spec</h1>
+<ul id="results" style="padding:0"></ul>
+<pre id="summary">RUNNING</pre>
+
+<!-- the same structure the campus-map template renders -->
+<div class="sw-map-layout" data-campus-map>
+    <div class="sw-map-stage">
+        <div class="sw-map" style="aspect-ratio:1200 / 652">
+            <img class="sw-map-img" width="1200" height="652" alt="map" src="../../main/resources/static/images/campus/thapar-campus-map.webp">
+            <ul class="sw-map-markers">
+                <li class="sw-marker-item" style="left:73.83%;top:56.13%"><button type="button" class="sw-marker" data-hotspot="library" aria-controls="panel-library" aria-label="Library: 2 bookable" aria-expanded="false"><span class="sw-marker-dot"></span><span class="sw-marker-label">Library</span></button></li>
+                <li class="sw-marker-item" style="left:69.67%;top:49.54%"><button type="button" class="sw-marker" data-hotspot="lt" aria-controls="panel-lt" aria-label="LT: 1 bookable" aria-expanded="false"><span class="sw-marker-dot"></span><span class="sw-marker-label">LT</span></button></li>
+            </ul>
+        </div>
+    </div>
+    <aside class="sw-map-panel sw-panel" id="map-panel">
+        <div data-map-empty><h2>Nothing selected</h2>
+            <button type="button" class="sw-place-pick" data-hotspot-pick="library">Library</button>
+            <button type="button" class="sw-place-pick" data-hotspot-pick="lt">LT</button></div>
+        <section id="panel-library" class="sw-map-place" hidden><h2>Library</h2><a href="#">Seat G-01</a><button type="button" data-map-close>Close</button></section>
+        <section id="panel-lt" class="sw-map-place" hidden><h2>Lecture Theatres</h2><a href="#">LT101</a><button type="button" data-map-close>Close</button></section>
+    </aside>
+</div>
+
+<script src="../../main/resources/static/js/campus-map.js"></script>
+<script>
+(function () {
+    var passed = 0, failed = 0, list = document.getElementById('results');
+    function check(name, ok) {
+        var li = document.createElement('li'); li.className = ok ? 'pass' : 'fail'; li.textContent = (ok ? 'ok   ' : 'FAIL ') + name; list.appendChild(li);
+        if (ok) { passed++; } else { failed++; }
+    }
+    function $(sel) { return document.querySelector(sel); }
+    function visible(id) { return !document.getElementById('panel-' + id).hidden; }
+
+    var lib = $('[data-hotspot="library"]'), lt = $('[data-hotspot="lt"]'), empty = $('[data-map-empty]');
+    check('nothing is selected at first', !visible('library') && !visible('lt') && !empty.hidden);
+    check('markers are real buttons with names', lib.tagName === 'BUTTON' && lib.getAttribute('aria-label') === 'Library: 2 bookable' && lib.type === 'button');
+
+    lib.click();
+    check('clicking a marker opens its panel and hides the prompt', visible('library') && !visible('lt') && empty.hidden);
+    check('the marker reports expanded and is active', lib.getAttribute('aria-expanded') === 'true' && lib.classList.contains('is-active'));
+    check('focus moves to the panel heading', document.activeElement === document.getElementById('panel-library').querySelector('h2'));
+
+    lt.click();
+    check('choosing another marker switches the panel', visible('lt') && !visible('library') && lib.getAttribute('aria-expanded') === 'false' && lt.getAttribute('aria-expanded') === 'true');
+
+    lt.click();
+    check('choosing the open marker again closes it', !visible('lt') && !empty.hidden && lt.getAttribute('aria-expanded') === 'false');
+
+    lib.click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    check('Escape closes the panel and returns focus to the marker', !visible('library') && document.activeElement === lib);
+
+    $('[data-hotspot-pick="lt"]').click();
+    check('the place list opens a panel too (a touch-friendly alternative)', visible('lt'));
+    $('#panel-lt [data-map-close]').click();
+    check('the Close button closes it', !visible('lt') && document.activeElement === lt);
+
+    // layout: the markers are at least 44 px touch targets, positioned by percentages of the image, and the page never scrolls sideways
+    var box = lib.getBoundingClientRect();
+    check('a marker is at least 44 x 44 px (touch target)', box.width >= 44 && box.height >= 44);
+    var map = $('.sw-map').getBoundingClientRect(), item = lib.parentNode.getBoundingClientRect();
+    var cx = item.left + item.width / 2 - map.left, cy = item.top + item.height / 2 - map.top;
+    check('a marker sits at its percentage of the image (73.83 %, 56.13 %)', Math.abs(cx / map.width - 0.7383) < 0.01 && Math.abs(cy / map.height - 0.5613) < 0.01);
+    if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } // measure the resting style, not a focused one
+    var dot = lib.querySelector('.sw-marker-dot'), cs = getComputedStyle(dot), dot2 = lt.querySelector('.sw-marker-dot');
+    function parts(c) { var m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(',').map(function (x) { return parseFloat(x); }) : []; }
+    var bg = parts(cs.backgroundColor), border = parts(cs.borderTopColor);
+    check('every marker is white: translucent white fill and a white outline', bg[0] === 255 && bg[1] === 255 && bg[2] === 255 && bg[3] < 0.5 && border[0] === 255 && border[1] === 255 && border[2] === 255);
+    check('all markers share one style', getComputedStyle(dot2).borderTopColor === cs.borderTopColor && getComputedStyle(dot2).backgroundColor === cs.backgroundColor && getComputedStyle(dot2).borderTopStyle === cs.borderTopStyle);
+    check('no marker is orange (no orange component in fill or outline)', !(bg[0] === 242 && bg[1] === 165) && !(border[0] === 242 && border[1] === 165));
+    check('the marker ring is small (the map stays the main element)', dot.getBoundingClientRect().width <= 30);
+    lib.click();
+    var active = getComputedStyle(lib.querySelector('.sw-marker-dot')), ab = parts(active.boxShadow.split(') ')[0] + ')');
+    check('the selected marker stays white (enlarged, brighter fill, white halo) and is distinguishable', lib.classList.contains('is-active') && parts(active.backgroundColor)[3] > bg[3] && /255, 255, 255/.test(active.boxShadow) && !/242, 165/.test(active.boxShadow));
+    lib.click();
+    lib.focus();
+    check('keyboard focus lands on the marker button', document.activeElement === lib);
+    check('the page has no horizontal overflow at this width', document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+    document.getElementById('summary').textContent = 'SPEC RESULT width=' + window.innerWidth + ' passed=' + passed + ' failed=' + failed + ' total=' + (passed + failed);
+})();
+</script>
+</body>
+</html>

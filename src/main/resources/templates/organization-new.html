@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New organization')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container py-4" id="main">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="sw-panel">
+                <h1 class="h4 mb-3">Create an organization</h1>
+                <p class="text-secondary small">You will become its administrator and can add members afterwards.</p>
+                <form th:action="@{/organizations}" th:object="${form}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" th:field="*{name}" maxlength="120">
+                        <div class="invalid-feedback" th:errors="*{name}">Invalid</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="slug" class="form-label">Identifier</label>
+                        <input type="text" class="form-control" th:classappend="${#fields.hasErrors('slug')} ? 'is-invalid'" th:field="*{slug}" maxlength="63" placeholder="north-campus-labs">
+                        <div class="form-text">Unique, lower case, digits and hyphens. It cannot be changed later.</div>
+                        <div class="invalid-feedback" th:errors="*{slug}">Invalid</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description <span class="text-secondary">(optional)</span></label>
+                        <textarea class="form-control" rows="3" th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" th:field="*{description}" maxlength="1000"></textarea>
+                        <div class="invalid-feedback" th:errors="*{description}">Invalid</div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Create organization</button>
+                    <a class="btn btn-link text-decoration-none" th:href="@{/dashboard}">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

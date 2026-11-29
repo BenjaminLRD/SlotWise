@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservation')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main" style="max-width: 760px">
+    <a class="small sw-link" th:href="@{/reservations}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> My reservations</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-4">
+        <h1 class="h3 mb-0" th:text="${reservation.resourceName}">Resource</h1>
+        <th:block th:if="${@resourceNotices.isSimulated(resourceCategory)}"><span th:replace="~{fragments/layout :: simulatedStatus(${reservation.status})}"></span></th:block>
+        <th:block th:unless="${@resourceNotices.isSimulated(resourceCategory)}"><span th:replace="~{fragments/layout :: reservationStatus(${reservation.status})}"></span></th:block>
+    </div>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resourceCategory})}"></div>
+
+    <div class="alert alert-warning" role="note" th:if="${@resourceNotices.isSimulated(resourceCategory)}">
+        <strong>Simulated request, not a hostel booking.</strong> Nothing was sent to the hostel office and no accommodation is
+        approved. The record below only demonstrates how SlotWise protects a time from double booking.
+    </div>
+
+    <div class="sw-panel mb-4">
+        <dl class="row small mb-0">
+            <dt class="col-sm-4 text-secondary">Starts</dt>
+            <dd class="col-sm-8" th:text="${#temporals.format(reservation.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' (' + ${reservation.timeZone} + ')'">2026-06-10 10:00</dd>
+            <dt class="col-sm-4 text-secondary">Ends</dt>
+            <dd class="col-sm-8" th:text="${#temporals.format(reservation.endsAtLocal, 'yyyy-MM-dd HH:mm')}">2026-06-10 11:00</dd>
+            <dt class="col-sm-4 text-secondary" th:text="${@resourceNotices.isSimulated(resourceCategory)} ? 'Requested by' : 'Booked by'">Booked by</dt>
+            <dd class="col-sm-8" th:text="${reservation.userName}">Name</dd>
+            <dt class="col-sm-4 text-secondary">Reference</dt>
+            <dd class="col-sm-8 text-break" th:text="${reservation.id}">id</dd>
+            <th:block th:if="${reservation.status.name() == 'CANCELLED'}">
+                <dt class="col-sm-4 text-secondary">Cancelled</dt>
+                <dd class="col-sm-8" th:text="${@timeDisplay.utcStamp(reservation.cancelledAt)} + ' (UTC)'">when</dd>
+                <dt class="col-sm-4 text-secondary" th:if="${reservation.cancellationReason != null}">Reason</dt>
+                <dd class="col-sm-8" th:if="${reservation.cancellationReason != null}" th:text="${reservation.cancellationReason}">reason</dd>
+            </th:block>
+        </dl>
+    </div>
+
+    <div class="alert alert-warning" th:if="${reservation.status.name() == 'OFFERED'}">
+        This is a temporary hold from the waitlist, not a confirmed reservation. Accept or decline it from your <a class="sw-link" th:href="@{/waitlist}">waitlist</a>.
+    </div>
+
+    <div class="sw-panel mb-4" th:if="${reservation.canCancel}">
+        <h2 class="h6 text-uppercase sw-eyebrow" th:text="${@resourceNotices.isSimulated(resourceCategory)} ? 'Cancel this simulated request' : 'Cancel this reservation'">Cancel this reservation</h2>
+        <form th:action="@{/reservations/{id}/cancel(id=${reservation.id})}" method="post" class="row g-2">
+            <div class="col-md-8"><input type="text" name="reason" class="form-control" maxlength="500" placeholder="Reason (optional)" aria-label="Reason"></div>
+            <div class="col-md-4"><button type="submit" class="btn btn-outline-danger w-100" th:text="${@resourceNotices.isSimulated(resourceCategory)} ? 'Cancel simulated request' : 'Cancel reservation'">Cancel reservation</button></div>
+        </form>
+        <p class="small text-secondary mt-2 mb-0">The time is released immediately. Cancellation is subject to the resource's cutoff.</p>
+    </div>
+
+    <a class="btn btn-outline-emerald" th:href="@{/resources/{id}/book(id=${reservation.resourceId})}" th:text="${@resourceNotices.isSimulated(resourceCategory)} ? 'Submit another simulated request' : 'Book again'">Book again</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

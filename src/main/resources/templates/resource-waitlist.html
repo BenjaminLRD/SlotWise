@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Waitlist')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${resource.name}">Resource</h1>
+            <span th:replace="~{fragments/layout :: statusBadge(${resource.status})}"></span>
+        </div>
+    </div>
+    <ul th:replace="~{fragments/layout :: resourceTabs('waitlist')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <p class="text-secondary small">The queue in order, earliest request first. It shows requested times and state only: managers do not see who is waiting.</p>
+    <ul class="nav nav-pills sw-tabs gap-1 mb-4 flex-wrap">
+        <li class="nav-item" th:each="v : ${views}">
+            <a class="nav-link" th:classappend="${v == view} ? 'active'" th:href="@{/resources/{id}/waitlist(id=${resource.id}, view=${v})}"
+               th:text="${#strings.capitalize(#strings.toLowerCase(v.name()))}">Active</a>
+        </li>
+    </ul>
+
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(result.content)}">Nobody is waiting.</div>
+    <div class="sw-panel" th:unless="${#lists.isEmpty(result.content)}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>#</th><th>Requested (local)</th><th>Status</th><th>Offer expires</th><th>Joined</th></tr></thead>
+                <tbody>
+                <tr th:each="q : ${result.content}">
+                    <td th:text="${q.order}">1</td>
+                    <td>
+                        <span th:text="${#temporals.format(q.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(q.endsAtLocal, 'HH:mm')}">range</span>
+                        <div class="small text-secondary" th:text="${resource.timeZone}">UTC</div>
+                    </td>
+                    <td><span th:replace="~{fragments/layout :: waitlistStatus(${q.status})}"></span></td>
+                    <td class="small" th:text="${q.offerExpiresAt != null and q.status.name() == 'OFFERED'} ? ${@timeDisplay.utc(q.offerExpiresAt)} : '—'">—</td>
+                    <td class="small text-secondary" th:text="${@timeDisplay.utc(q.createdAt)}">when</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${result}, @{/resources/{id}/waitlist(id=${resource.id}, view=${view})}, 'waitlist entries')}"></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

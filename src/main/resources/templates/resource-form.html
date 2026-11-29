@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Edit resource' : 'New resource')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main" style="max-width: 760px">
+    <a class="small sw-link" th:if="${editing}" th:href="@{/resources/{id}(id=${resource.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> <span th:text="${resource.name}">Resource</span></a>
+    <a class="small sw-link" th:unless="${editing}" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-4" th:text="${editing} ? 'Edit resource' : 'New resource'">New resource</h1>
+
+    <div class="sw-panel">
+        <form th:action="${editing} ? @{/resources/{id}(id=${resource.id})} : @{/organizations/{id}/resources(id=${organization.id})}"
+              th:object="${form}" method="post" novalidate>
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" th:field="*{name}" maxlength="120" required>
+                <div class="invalid-feedback" th:errors="*{name}">Invalid</div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" class="form-control" list="category-list" th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'" th:field="*{category}" maxlength="50" placeholder="e.g. Computer lab" required>
+                    <datalist id="category-list"><option th:each="c : ${categories}" th:value="${c}"></option></datalist>
+                    <div class="invalid-feedback" th:errors="*{category}">Invalid</div>
+                    <div class="form-text">Free text. Existing categories are suggested.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="location" class="form-label">Location / room</label>
+                    <input type="text" class="form-control" th:classappend="${#fields.hasErrors('location')} ? 'is-invalid'" th:field="*{location}" maxlength="120">
+                    <div class="invalid-feedback" th:errors="*{location}">Invalid</div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="capacity" class="form-label">Capacity</label>
+                    <input type="number" min="1" max="100000" class="form-control" th:classappend="${#fields.hasErrors('capacity')} ? 'is-invalid'" th:field="*{capacity}" required>
+                    <div class="invalid-feedback" th:errors="*{capacity}">Invalid</div>
+                </div>
+                <div class="col-md-8">
+                    <label for="timeZone" class="form-label">Time zone</label>
+                    <input type="text" class="form-control" list="zone-list" th:classappend="${#fields.hasErrors('timeZone')} ? 'is-invalid'" th:field="*{timeZone}" maxlength="64" required>
+                    <datalist id="zone-list"><option th:each="z : ${zones}" th:value="${z}"></option></datalist>
+                    <div class="invalid-feedback" th:errors="*{timeZone}">Invalid</div>
+                    <div class="form-text">IANA name, e.g. Europe/Berlin. Opening hours are interpreted in this zone.</div>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" rows="3" th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" th:field="*{description}" maxlength="1000"></textarea>
+                <div class="invalid-feedback" th:errors="*{description}">Invalid</div>
+            </div>
+            <button type="submit" class="btn btn-success" th:text="${editing} ? 'Save changes' : 'Create resource'">Save</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

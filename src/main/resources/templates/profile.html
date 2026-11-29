@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <h1 class="h3 mb-4">Your profile</h1>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="sw-panel mb-4">
+                <h2 class="h6 text-uppercase sw-eyebrow">Details</h2>
+                <form th:action="@{/profile}" th:object="${profileForm}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" th:value="${profile.email}" disabled>
+                        <div class="form-text">Your email is your sign-in name and cannot be changed here.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full name</label>
+                        <input type="text" class="form-control" th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'" th:field="*{fullName}" maxlength="100">
+                        <div class="invalid-feedback" th:errors="*{fullName}">Invalid name</div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save changes</button>
+                </form>
+            </div>
+
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Change password</h2>
+                <form th:action="@{/profile/password}" th:object="${passwordForm}" method="post" novalidate>
+                    <div th:replace="~{fragments/layout :: formErrors(${passwordForm})}"></div>
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">Current password</label>
+                        <input type="password" class="form-control" th:classappend="${#fields.hasErrors('currentPassword')} ? 'is-invalid'" th:field="*{currentPassword}" autocomplete="current-password">
+                        <div class="invalid-feedback" th:errors="*{currentPassword}">Invalid</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label">New password</label>
+                        <input type="password" class="form-control" th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'" th:field="*{newPassword}" autocomplete="new-password">
+                        <div class="form-text">At least 10 characters.</div>
+                        <div class="invalid-feedback" th:errors="*{newPassword}">Invalid</div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-emerald">Change password</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Memberships</h2>
+                <p class="text-secondary small" th:if="${#lists.isEmpty(memberships)}">No memberships yet.</p>
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom border-secondary-subtle" th:each="m : ${memberships}">
+                        <span>
+                            <a th:if="${m.status.name() == 'ACTIVE'}" class="sw-link" th:href="@{/organizations/{id}(id=${m.organizationId})}" th:text="${m.organizationName}">Org</a>
+                            <span th:unless="${m.status.name() == 'ACTIVE'}" th:text="${m.organizationName}">Org</span>
+                        </span>
+                        <span class="small text-secondary"><span th:text="${m.role}">USER</span> &middot; <span th:text="${m.status}">ACTIVE</span></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

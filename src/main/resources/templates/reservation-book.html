@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Book')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${resource.name}">Resource</h1>
+            <span th:replace="~{fragments/layout :: statusBadge(${resource.status})}"></span>
+        </div>
+    </div>
+    <ul th:replace="~{fragments/layout :: resourceTabs('book')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <div class="alert alert-warning" th:if="${resource.status.name() == 'UNDER_MAINTENANCE'}">This resource is under maintenance and cannot be booked.</div>
+    <div class="alert alert-secondary" th:if="${resource.status.name() == 'INACTIVE'}">This resource is inactive and cannot be booked.</div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="sw-panel mb-4">
+                <h2 class="h6 text-uppercase sw-eyebrow">Free times</h2>
+                <form method="get" th:action="@{/resources/{id}/book(id=${resource.id})}" class="d-flex gap-2 align-items-end mb-3">
+                    <div>
+                        <label for="pick" class="form-label small mb-1">Date (<span th:text="${availability.timeZone}">UTC</span>)</label>
+                        <input type="date" id="pick" name="date" class="form-control form-control-sm" th:value="${availability.date}" min="2000-01-01" max="2100-12-31">
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-outline-emerald">Show</button>
+                </form>
+                <div class="text-secondary small" th:if="${#lists.isEmpty(availability.available)}">
+                    Nothing is available on <span th:text="${availability.date}">date</span>.
+                </div>
+                <ul class="list-unstyled mb-3">
+                    <li th:each="w : ${availability.available}" class="fw-semibold" th:text="${#temporals.format(w.start, 'HH:mm')} + ' – ' + ${#temporals.format(w.end, 'HH:mm')}">09:00 – 12:00</li>
+                </ul>
+                <div th:if="${!#lists.isEmpty(availability.reserved)}">
+                    <div class="small text-secondary mb-1">Already reserved</div>
+                    <ul class="list-unstyled small mb-0">
+                        <li th:each="w : ${availability.reserved}" th:text="${#temporals.format(w.start, 'HH:mm')} + ' – ' + ${#temporals.format(w.end, 'HH:mm')}">10:00 – 11:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Booking rules</h2>
+                <ul class="small mb-0">
+                    <li>Whole resource, exclusive use (capacity <span th:text="${resource.capacity}">10</span> people).</li>
+                    <li>Between <span th:text="${policy.minDurationMinutes}">30</span> and <span th:text="${policy.maxDurationMinutes}">240</span> minutes, in steps of <span th:text="${policy.slotMinutes}">30</span>; start on a <span th:text="${policy.slotMinutes}">30</span>-minute boundary.</li>
+                    <li>Start at least <span th:text="${policy.minNoticeMinutes}">15</span> minutes from now and at most <span th:text="${policy.maxAdvanceDays}">30</span> days ahead.</li>
+                    <li>Cancel up to <span th:text="${policy.cancellationCutoffMinutes}">60</span> minutes before the start.</li>
+                    <li>At most <span th:text="${policy.maxActivePerUser}">3</span> active reservations per person for this resource.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow" th:text="${@resourceNotices.isSimulated(resource.category)} ? 'Simulated request' : 'Reserve'">Reserve</h2>
+                <form th:action="@{/resources/{id}/book(id=${resource.id})}" th:object="${form}" method="post" novalidate>
+                    <input type="hidden" th:field="*{idempotencyKey}">
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" class="form-control" th:classappend="${#fields.hasErrors('date')} ? 'is-invalid'" th:field="*{date}" required>
+                        <div class="invalid-feedback" th:errors="*{date}">Invalid</div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="start" class="form-label">From</label>
+                            <input type="time" class="form-control" th:classappend="${#fields.hasErrors('start')} ? 'is-invalid'" th:field="*{start}" th:step="${policy.slotMinutes * 60}" required>
+                            <div class="invalid-feedback" th:errors="*{start}">Invalid</div>
+                        </div>
+                        <div class="col-6">
+                            <label for="end" class="form-label">Until</label>
+                            <input type="time" class="form-control" th:classappend="${#fields.hasErrors('end')} ? 'is-invalid'" th:field="*{end}" th:step="${policy.slotMinutes * 60}" required>
+                            <div class="invalid-feedback" th:errors="*{end}">Invalid</div>
+                        </div>
+                    </div>
+                    <p class="small text-secondary">Times are local to <span th:text="${availability.timeZone}">UTC</span>. The reservation ends just before the “Until” time. The server checks everything again when you submit.</p>
+                    <p class="small sw-notice" role="note" th:if="${@resourceNotices.isSimulated(resource.category)}">Simulated request: submitting does not contact the hostel office and does not approve any accommodation.</p>
+                    <button type="submit" class="btn btn-success" th:text="${@resourceNotices.isSimulated(resource.category)} ? 'Submit simulated request' : 'Confirm reservation'">Confirm reservation</button>
+                    <a class="btn btn-link sw-link" th:href="@{/resources/{id}/waitlist/join(id=${resource.id}, date=${form.date})}">Time taken? Join the waitlist</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

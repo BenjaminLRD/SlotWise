@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Schedule')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main" style="max-width: 820px">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-3" th:text="${resource.name}">Resource</h1>
+    <ul th:replace="~{fragments/layout :: resourceTabs('schedule')}"></ul>
+
+    <div class="sw-panel" th:if="${canManage}">
+        <h2 class="h6 text-uppercase sw-eyebrow">Weekly opening hours</h2>
+        <p class="small text-secondary">
+            Times are local to <strong th:text="${schedule.timeZone}">UTC</strong>. Enter one or more intervals per day as
+            <code>HH:mm-HH:mm</code>, separated by commas (e.g. <code>09:00-12:00, 13:00-18:00</code>). Leave a day empty for closed.
+            Intervals may touch but must not overlap, and cannot run past 23:59.
+        </p>
+        <form th:action="@{/resources/{id}/schedule(id=${resource.id})}" th:object="${form}" method="post">
+            <div class="row g-2 mb-3 align-items-center" th:each="day, st : ${days}">
+                <label class="col-sm-3 col-form-label" th:for="${'hours' + st.index}" th:text="${#strings.capitalize(#strings.toLowerCase(day.name()))}">Monday</label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" th:id="${'hours' + st.index}" th:name="${'hours[' + st.index + ']'}"
+                           th:value="${form.hours[st.index]}" placeholder="Closed" maxlength="200">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Save schedule</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

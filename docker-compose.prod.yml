@@ -1,0 +1,104 @@
+# SlotWise: application + PostgreSQL 17 (production-minded stack).
+#
+#   First time:   scripts/init-env.ps1   (Windows)   or   scripts/init-env.sh   -> creates .env with a GENERATED password
+#   Start:        docker compose -f docker-compose.prod.yml up -d --build
+#   Status:       docker compose -f docker-compose.prod.yml ps        (wait until both services are "healthy")
+#   Logs:         docker compose -f docker-compose.prod.yml logs -f app
+#   Stop:         docker compose -f docker-compose.prod.yml down      (keeps the database volume)
+#
+# Full guide, backup/restore and troubleshooting: docs/deployment.md
+#
+# Differences from docker-compose.yml (which only runs a development PostgreSQL on a loopback port):
+#   - the application runs in a container too (image built from ./Dockerfile, Spring profile "prod")
+#   - PostgreSQL is NOT published on the host at all; only the application port is, bound to 127.0.0.1 by default
+#   - a separate Compose project name and volume, so the two stacks never share data
+#
+# Environment variable names are the application's own (SLOTWISE_DB_*, ...); see .env.example.
+
+name: slotwise-prod
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SLOTWISE_DB_NAME:-slotwise}
+      POSTGRES_USER: ${SLOTWISE_DB_USER:-slotwise}
+      POSTGRES_PASSWORD: "${SLOTWISE_DB_PASSWORD:?SLOTWISE_DB_PASSWORD is required - run scripts/init-env.ps1 (Windows) or scripts/init-env.sh to create .env with a generated password}"
+      # scram-sha-256 for every network login, and page checksums to detect storage corruption (applied at first init only)
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --data-checksums"
+    volumes:
+      - slotwise-pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    stop_grace_period: 30s # PostgreSQL gets time for a clean shutdown (SIGTERM = "smart" shutdown)
+    security_opt:
+      - no-new-privileges:true
+    # No "ports:" on purpose: the database is reachable only from the application, over the "backend" network.
+
+  app:
+    build:
+      context: .
+      args:
+        VERSION: ${SLOTWISE_VERSION:-0.1.0-SNAPSHOT}
+        REVISION: ${SLOTWISE_REVISION:-unknown}
+    image: slotwise:${SLOTWISE_VERSION:-local}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy # the application starts only once PostgreSQL accepts connections; Flyway then migrates
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SLOTWISE_PORT: "8080"
+      SLOTWISE_DB_URL: jdbc:postgresql://postgres:5432/${SLOTWISE_DB_NAME:-slotwise}
+      SLOTWISE_DB_USER: ${SLOTWISE_DB_USER:-slotwise}
+      SLOTWISE_DB_PASSWORD: "${SLOTWISE_DB_PASSWORD:?SLOTWISE_DB_PASSWORD is required - run scripts/init-env.ps1 (Windows) or scripts/init-env.sh to create .env with a generated password}"
+      SLOTWISE_DB_POOL_SIZE: ${SLOTWISE_DB_POOL_SIZE:-10}
+      SLOTWISE_WAITLIST_OFFER_DURATION: ${SLOTWISE_WAITLIST_OFFER_DURATION:-PT10M}
+      # Which TCP peers may set X-Forwarded-For / -Proto (a regex over the peer's address). The application port is published
+      # on 127.0.0.1 only, so the only peer that can reach it is a proxy on this host, which the container sees as the Docker
+      # bridge gateway (172.16-31.x.1). Anyone else keeps their own address and their forwarded headers are ignored. Change this
+      # (and SLOTWISE_BIND_ADDRESS) only if the proxy runs elsewhere; never trust a range that untrusted clients can connect from.
+      SLOTWISE_TRUSTED_PROXIES: '${SLOTWISE_TRUSTED_PROXIES:-127\.0\.0\.1|::1|0:0:0:0:0:0:0:1|172\.(1[6-9]|2[0-9]|3[01])\.\d+\.1}'
+    ports:
+      # The only published port. 127.0.0.1 by default: put a TLS reverse proxy in front (docs/deployment.md) or set
+      # SLOTWISE_BIND_ADDRESS=0.0.0.0 deliberately. The prod profile marks session cookies Secure (HTTPS only).
+      - "${SLOTWISE_BIND_ADDRESS:-127.0.0.1}:${SLOTWISE_HTTP_PORT:-8080}:8080"
+    networks:
+      - backend
+      - edge
+    healthcheck:
+      # Readiness = application state AND a working database connection. Healthy only once Flyway has finished and the
+      # server accepts requests; unhealthy again if PostgreSQL goes away. (Same probe as the Dockerfile HEALTHCHECK.)
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/actuator/health/readiness || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 45s # > spring.lifecycle.timeout-per-shutdown-phase (30s): in-flight requests finish before SIGKILL
+    read_only: true # the image is immutable; the JVM only needs /tmp
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${SLOTWISE_APP_MEMORY:-768m}
+    pids_limit: 512
+
+networks:
+  # No route to the outside world: the database and the application talk to each other and nothing else.
+  backend:
+    internal: true
+  # Where the published application port lives (and the application's own outbound traffic, if any).
+  edge: {}
+
+volumes:
+  # Survives "docker compose down" and image rebuilds. Only "docker compose down -v" (or "docker volume rm") deletes it.
+  slotwise-pgdata:

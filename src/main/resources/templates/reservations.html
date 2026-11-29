@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My reservations')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <h1 class="h3 mb-3">My reservations</h1>
+    <ul class="nav nav-pills sw-tabs gap-1 mb-4 flex-wrap">
+        <li class="nav-item" th:each="v : ${views}">
+            <a class="nav-link" th:classappend="${v == view} ? 'active'" th:href="@{/reservations(view=${v})}"
+               th:text="${#strings.capitalize(#strings.toLowerCase(v.name()))}">Upcoming</a>
+        </li>
+    </ul>
+
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(result.content)}">Nothing here yet.</div>
+    <div class="sw-panel" th:unless="${#lists.isEmpty(result.content)}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Resource</th><th>When (local)</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${result.content}" th:with="sim=${simulated.contains(r.resourceId)}">
+                    <td><a class="sw-link" th:href="@{/reservations/{id}(id=${r.id})}" th:text="${r.resourceName}">Lab</a></td>
+                    <td>
+                        <span th:text="${#temporals.format(r.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(r.endsAtLocal, 'HH:mm')}">range</span>
+                        <div class="small text-secondary" th:text="${r.timeZone}">UTC</div>
+                    </td>
+                    <td><th:block th:if="${sim}"><span th:replace="~{fragments/layout :: simulatedStatus(${r.status})}"></span></th:block><th:block th:unless="${sim}"><span th:replace="~{fragments/layout :: reservationStatus(${r.status})}"></span></th:block></td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-secondary" th:href="@{/reservations/{id}(id=${r.id})}">Details</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${result}, @{/reservations(view=${view})}, 'reservations')}"></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

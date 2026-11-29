@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Maintenance')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-3" th:text="${resource.name}">Resource</h1>
+    <ul th:replace="~{fragments/layout :: resourceTabs('maintenance')}"></ul>
+
+    <div class="sw-panel mb-4">
+        <h2 class="h6 text-uppercase sw-eyebrow">Schedule a maintenance period</h2>
+        <p class="small text-secondary">Local times in <strong th:text="${resource.timeZone}">UTC</strong>. The period starts at the first time and ends just before the second; it cannot overlap another active period.
+            <strong>Maintenance never cancels reservations:</strong> a period that would overlap an existing reservation is refused, and the times in the way are listed so you can choose another period.</p>
+        <div class="alert alert-warning small" role="alert" th:if="${conflicts != null and !conflicts.isEmpty()}">
+            <div class="fw-semibold mb-1" th:text="${conflictCount + (conflictCount == 1 ? ' reservation is in the way' : ' reservations are in the way')}">2 reservations are in the way</div>
+            <ul class="mb-1">
+                <li th:each="c : ${conflicts}" th:text="${c}">2031-05-14 10:00-11:00</li>
+                <li th:if="${conflictCount > conflicts.size()}" th:text="${'and ' + (conflictCount - conflicts.size()) + ' more'}">and 2 more</li>
+            </ul>
+            <div>Times are in <span th:text="${resource.timeZone}">UTC</span>. Choose a start and end that avoid them (a period may touch a reservation: it may start exactly when one ends), or ask the bookers to cancel first.</div>
+        </div>
+        <form th:action="@{/resources/{id}/maintenance(id=${resource.id})}" th:object="${form}" method="post" class="row g-2 align-items-start" novalidate>
+            <div class="col-md-3">
+                <label for="start" class="form-label small mb-1">Start</label>
+                <input type="datetime-local" class="form-control" th:classappend="${#fields.hasErrors('start')} ? 'is-invalid'" th:field="*{start}" required>
+                <div class="invalid-feedback" th:errors="*{start}">Invalid</div>
+            </div>
+            <div class="col-md-3">
+                <label for="end" class="form-label small mb-1">End</label>
+                <input type="datetime-local" class="form-control" th:classappend="${#fields.hasErrors('end')} ? 'is-invalid'" th:field="*{end}" required>
+                <div class="invalid-feedback" th:errors="*{end}">Invalid</div>
+            </div>
+            <div class="col-md-4">
+                <label for="reason" class="form-label small mb-1">Reason</label>
+                <input type="text" class="form-control" th:classappend="${#fields.hasErrors('reason')} ? 'is-invalid'" th:field="*{reason}" maxlength="500" required>
+                <div class="invalid-feedback" th:errors="*{reason}">Invalid</div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end" style="padding-top: 1.45rem"><button type="submit" class="btn btn-success w-100">Add</button></div>
+        </form>
+    </div>
+
+    <div class="sw-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h6 text-uppercase sw-eyebrow mb-0">Maintenance periods <span class="text-secondary text-lowercase">(newest first)</span></h2>
+            <a class="small sw-link" th:href="@{/resources/{id}/maintenance(id=${resource.id}, includeCancelled=${!includeCancelled})}"
+               th:text="${includeCancelled} ? 'Hide cancelled periods' : 'Show cancelled periods'">Hide cancelled periods</a>
+        </div>
+        <div class="text-secondary" th:if="${result.content.isEmpty()}" th:text="${includeCancelled} ? 'No maintenance periods yet.' : 'No active maintenance periods.'">No maintenance periods.</div>
+        <div class="table-responsive" th:unless="${result.content.isEmpty()}">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Period (local)</th><th>Reason</th><th>State</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${result.content}">
+                    <td th:text="${#temporals.format(m.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(m.endsAtLocal, 'yyyy-MM-dd HH:mm')}">range</td>
+                    <td th:text="${m.reason}">reason</td>
+                    <td><span class="sw-status" th:classappend="${m.cancelledAt != null} ? 'sw-status-off' : 'sw-status-warn'" th:text="${m.cancelledAt != null} ? 'Cancelled' : 'Scheduled'">Scheduled</span></td>
+                    <td class="text-end">
+                        <th:block th:if="${m.cancelledAt == null}">
+                            <details class="d-inline-block text-start">
+                                <summary class="btn btn-sm btn-outline-secondary">Edit</summary>
+                                <form th:action="@{/resources/{r}/maintenance/{m}(r=${resource.id},m=${m.id})}" method="post" class="mt-2 d-grid gap-2" style="min-width: 16rem">
+                                    <input type="datetime-local" name="start" class="form-control form-control-sm" th:value="${#temporals.format(m.startsAtLocal, 'yyyy-MM-dd''T''HH:mm')}" required aria-label="Start">
+                                    <input type="datetime-local" name="end" class="form-control form-control-sm" th:value="${#temporals.format(m.endsAtLocal, 'yyyy-MM-dd''T''HH:mm')}" required aria-label="End">
+                                    <input type="text" name="reason" class="form-control form-control-sm" th:value="${m.reason}" maxlength="500" required aria-label="Reason">
+                                    <button type="submit" class="btn btn-sm btn-success">Save</button>
+                                </form>
+                            </details>
+                            <form th:action="@{/resources/{r}/maintenance/{m}/cancel(r=${resource.id},m=${m.id})}" method="post" class="d-inline m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                        </th:block>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/layout :: pager(${result}, @{/resources/{id}/maintenance(id=${resource.id}, includeCancelled=${includeCancelled})}, 'maintenance periods')}"></div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

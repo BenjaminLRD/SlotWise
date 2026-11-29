@@ -1,0 +1,27 @@
+# Automated tests. The datasource is supplied at runtime by the test infrastructure
+# (Testcontainers, or an external database via SLOTWISE_TEST_DB_URL).
+slotwise:
+  waitlist:
+    worker:
+      enabled: false # tests drive the sweep explicitly (WaitlistWorker.runOnce) unless they opt in
+  security:
+    bcrypt-strength: 4 # minimum cost: keeps password-hashing tests fast; production default is 12
+
+spring:
+  datasource:
+    password: test-only-not-a-secret
+    hikari:
+      # The concurrency suites fire 50 simultaneous requests / raw inserts. With the production default of 10 connections
+      # they would also measure pool starvation (a 30 s connection timeout on a slow machine) instead of PostgreSQL's
+      # exclusion constraints, which is what they are about. 60 stays below PostgreSQL's default max_connections of 100.
+      maximum-pool-size: 60
+      # Hikari opens minimum-idle connections eagerly and defaults it to the maximum. Several Spring contexts stay cached
+      # in one test JVM, so 60 each would exhaust PostgreSQL's 100 connections: keep few idle, grow on demand.
+      minimum-idle: 2
+      idle-timeout: 10000
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    com.slotwise: INFO

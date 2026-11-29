@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlotWise date and time picker spec</title>
+<link rel="stylesheet" href="../../main/resources/static/css/slotwise.css">
+<style>
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: 12px; background: #08161f; color: #eef5f8; font: 14px/1.4 system-ui, sans-serif; }
+    #results li { list-style: none; } #results .pass { color: #5fd6a0; } #results .fail { color: #f47c7c; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1 style="font-size:1rem">SlotWise date and time picker spec</h1>
+<ul id="results" style="padding:0"></ul>
+<pre id="summary">RUNNING</pre>
+
+<!-- the same markup the booking form renders: label, input, surrounding text -->
+<form id="f" class="row g-3" style="max-width: 420px">
+    <div class="col-12">
+        <label for="d" id="d-label" class="form-label">Date</label>
+        <input type="date" class="form-control" id="d" value="2030-03-04" min="2030-01-01" max="2030-12-31">
+    </div>
+    <div class="col-6">
+        <label for="from" id="from-label" class="form-label">From</label>
+        <input type="time" class="form-control" id="from" value="10:00" step="1800">
+    </div>
+    <div class="col-6">
+        <label for="until" class="form-label">Until</label>
+        <input type="time" class="form-control" id="until" value="11:00" step="1800">
+    </div>
+    <div class="col-12"><p id="note" class="small">Times are local to the resource. The reservation ends just before the Until time.</p></div>
+    <div class="col-6"><input type="date" class="form-control" id="locked" value="2030-03-04" disabled></div>
+    <div class="col-6"><input type="time" class="form-control" id="ro" value="09:30" readonly></div>
+    <div class="col-12"><input type="text" class="form-control" id="plain" value="not a picker field"></div>
+</form>
+
+<script src="../../main/resources/static/js/pickers.js"></script>
+<script>
+(function () {
+    var passed = 0, failed = 0, list = document.getElementById('results');
+    function check(name, ok) {
+        var li = document.createElement('li'); li.className = ok ? 'pass' : 'fail'; li.textContent = (ok ? 'ok   ' : 'FAIL ') + name; list.appendChild(li);
+        if (ok) { passed++; } else { failed++; }
+    }
+    function $(id) { return document.getElementById(id); }
+    var opened = [];
+    ['d', 'from', 'until', 'locked', 'ro', 'plain'].forEach(function (id) {
+        $(id).showPicker = function () { opened.push(id); };           // records the call; the real picker needs a trusted gesture
+    });
+    // a click at a given fraction of the field's width, as a real pointer click would arrive
+    function clickAt(node, fraction) {
+        var r = node.getBoundingClientRect();
+        node.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: r.left + r.width * fraction, clientY: r.top + r.height / 2 }));
+        node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: r.left + r.width * fraction, clientY: r.top + r.height / 2, detail: 1 }));
+    }
+    function reset() { opened.length = 0; }
+
+    var nativeSupport = typeof document.createElement('input').showPicker === 'function';
+    check('the browser offers HTMLInputElement.showPicker (the supported way to open a native picker)', nativeSupport);
+
+    // ---- date field
+    reset(); clickAt($('d'), 0.2);
+    check('clicking the date text opens the date picker', opened.join() === 'd');
+    reset(); clickAt($('d'), 0.55);
+    check('clicking the blank space inside the date field opens it', opened.join() === 'd');
+    reset(); clickAt($('d'), 0.99);
+    check('a click on the icon zone is left to the browser (no second, competing open)', opened.length === 0);
+
+    // ---- time field
+    reset(); clickAt($('from'), 0.25);
+    check('clicking the time text opens the time picker', opened.join() === 'from');
+    reset(); clickAt($('until'), 0.5);
+    check('clicking the blank space of the end-time field opens it', opened.join() === 'until');
+    reset(); clickAt($('from'), 0.995);
+    check('a click on the clock icon zone is left to the browser', opened.length === 0);
+
+    // ---- only the field itself
+    reset(); $('d-label').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    $('note').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    $('f').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    // a real label click: the press happens on the label, then the browser forwards a click (with the same detail) to the field
+    $('d-label').dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+    $('d-label').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    $('d').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: $('d').getBoundingClientRect().left + 40, clientY: $('d').getBoundingClientRect().top + 10 }));
+    check('clicking labels, surrounding text or the form never opens a picker', opened.length === 0);
+    reset(); clickAt($('plain'), 0.3);
+    check('other inputs (text) are not affected', opened.length === 0);
+    reset(); clickAt($('locked'), 0.3); clickAt($('ro'), 0.3);
+    check('disabled and read-only fields never open', opened.length === 0);
+
+    // ---- one open per click, no overlap
+    reset(); clickAt($('d'), 0.3); clickAt($('from'), 0.3);
+    check('each click opens exactly one picker (the two fields are two separate calls, never doubled)', opened.join() === 'd,from');
+
+    // ---- typing and keyboard stay native
+    reset();
+    $('from').focus();
+    $('from').dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+    $('from').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    $('d').dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    $('d').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true }));
+    check('keyboard use (digits, arrows, Tab, Alt+Down) is untouched: nothing is opened or blocked by the script', opened.length === 0);
+    $('d').value = '2030-06-15'; $('from').value = '08:30';
+    check('typing and editing values still work (value, min and max stay with the browser)', $('d').value === '2030-06-15' && $('from').value === '08:30' && $('d').min === '2030-01-01' && $('d').max === '2030-12-31' && $('from').step === '1800');
+    var keyEvent = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    $('from').dispatchEvent(keyEvent);
+    check('Enter is not swallowed (a form can still submit)', keyEvent.defaultPrevented === false);
+    var clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: $('d').getBoundingClientRect().left + 20, clientY: $('d').getBoundingClientRect().top + 10, detail: 1 });
+    $('d').dispatchEvent(clickEvent);
+    check('the click is not cancelled, so the field still takes focus and the caret/segment selection as usual', clickEvent.defaultPrevented === false);
+
+    // ---- fallback and errors
+    var plainInput = document.createElement('input'); plainInput.type = 'date'; plainInput.className = 'form-control'; $('f').appendChild(plainInput);
+    plainInput.showPicker = undefined;
+    var threw = false;
+    try { clickAt(plainInput, 0.3); } catch (e) { threw = true; }
+    check('a browser without showPicker keeps the native icon behaviour and nothing throws', !threw);
+    var throwing = document.createElement('input'); throwing.type = 'time'; $('f').appendChild(throwing);
+    throwing.showPicker = function () { throw new DOMException('already showing', 'InvalidStateError'); };
+    threw = false;
+    try { clickAt(throwing, 0.3); } catch (e) { threw = true; }
+    check('a picker that is already open (InvalidStateError) is swallowed', !threw);
+
+    // ---- look and touch targets
+    var d = $('d'), cs = getComputedStyle(d), box = d.getBoundingClientRect();
+    check('the date field shows a pointer over its whole body', cs.cursor === 'pointer');
+    check('the time field shows a pointer over its whole body', getComputedStyle($('from')).cursor === 'pointer');
+    check('disabled and read-only fields do not show a pointer', getComputedStyle($('locked')).cursor !== 'pointer' && getComputedStyle($('ro')).cursor !== 'pointer');
+    check('the whole field is a usable target: wide, tall enough and receiving pointer events', box.height >= 24 && box.width >= 120 && cs.pointerEvents !== 'none');
+    check('the page has no horizontal overflow at this width', document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+    document.getElementById('summary').textContent = 'SPEC RESULT width=' + window.innerWidth + ' passed=' + passed + ' failed=' + failed + ' total=' + (passed + failed);
+})();
+</script>
+</body>
+</html>

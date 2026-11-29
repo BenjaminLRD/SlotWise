@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08161f">
+    <title>SlotWise | Resource reservations and queues</title>
+    <meta name="description" content="Multi-tenant resource reservation and queue management platform.">
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/slotwise.css}">
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/js/slotwise.js}" defer></script>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main id="main">
+    <div class="sw-hero-wrap" th:classappend="${campusPhotos != null and campusPhotos.contains('dusk')} ? 'sw-photo sw-photo-dusk'">
+    <section class="container sw-hero">
+        <span class="sw-pill"><svg class="sw-i" aria-hidden="true" style="color: var(--sw-accent-strong)"><use th:href="@{/images/icons.svg#zap}"/></svg>Version <span th:text="${version}">0.1.0</span></span>
+        <h1 class="mt-4">Shared resources,<br><span class="sw-dim">booked without</span><br>conflict.</h1>
+        <p class="sw-lede">
+            SlotWise is a multi-tenant platform for reserving labs, rooms, equipment and facilities. When a slot is
+            taken, a FIFO waitlist offers it to the next person the moment it frees up.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-success px-4 py-2" th:if="${currentUser == null}" th:href="@{/register}">Create an account<svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-right}"/></svg></a>
+            <a class="btn btn-outline-secondary px-4 py-2" th:if="${currentUser == null}" th:href="@{/login}">Sign in</a>
+            <a class="btn btn-success px-4 py-2" th:if="${currentUser != null}" th:href="@{/dashboard}">Open your dashboard<svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-right}"/></svg></a>
+        </div>
+        <div class="sw-chips"><span class="sw-chip">Conflict-free booking</span><span class="sw-chip">Timed waitlist offers</span><span class="sw-chip">Time-zone exact</span></div>
+        <div class="sw-stat-strip">
+            <div><b>0</b><span>double bookings, guaranteed by PostgreSQL</span></div>
+            <div><b>FIFO</b><span>waitlists with timed offers</span></div>
+            <div><b>IANA</b><span>time zones, DST-correct reports</span></div>
+        </div>
+    </section>
+    </div>
+
+    <div class="container">
+    <section class="mt-4">
+        <div class="sw-section-title"><span>Everything the platform does</span><span class="small text-secondary">Seven modules, one modular monolith</span></div>
+        <div class="row g-3">
+            <div class="col-md-6 col-xl-4" th:each="module : ${modules}">
+                <div class="sw-feature">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="sw-feature-icon" th:switch="${module.name}">
+                            <svg th:case="'Identity'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#user}"/></svg>
+                            <svg th:case="'Organization'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#building}"/></svg>
+                            <svg th:case="'Resource'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#layers}"/></svg>
+                            <svg th:case="'Reservation'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#calendar}"/></svg>
+                            <svg th:case="'Waitlist'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#list}"/></svg>
+                            <svg th:case="'Notification'" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#bell}"/></svg>
+                            <svg th:case="*" class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#chart}"/></svg>
+                        </span>
+                        <span class="sw-status sw-status-active" th:text="${module.status}">Live</span>
+                    </div>
+                    <h3 th:text="${module.name}">Module</h3>
+                    <p th:text="${module.description}">Description</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sw-band" th:classappend="${campusPhotos != null and campusPhotos.contains('aerial')} ? 'sw-photo sw-photo-aerial'" aria-label="Built for campuses">
+        <div>
+            <h2>Built for campuses and workplaces.</h2>
+            <p>Labs, study rooms, studios and meeting rooms across many buildings, each on its own clock and schedule, with managers who see only what they run.</p>
+        </div>
+    </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

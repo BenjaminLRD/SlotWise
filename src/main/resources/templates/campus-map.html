@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Campus map')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/campus(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Campus facilities</a>
+    <h1 class="h3 mt-2 mb-1">Campus map</h1>
+    <p class="text-secondary small mb-3">Only places with bookable resources have a marker, including two illustrative guest rooms in each hostel. Choose a marker (or press Tab, then Enter) to see what can be booked there.</p>
+
+    <div class="sw-map-layout" data-campus-map>
+        <div class="sw-map-stage">
+            <div class="sw-map" th:attr="data-width=${view.map.width}, data-height=${view.map.height}" th:style="'aspect-ratio:' + ${view.map.width} + ' / ' + ${view.map.height}">
+                <img th:src="@{${view.map.image}}" th:alt="${view.map.alt}" th:width="${view.map.width}" th:height="${view.map.height}" class="sw-map-img" decoding="async">
+                <ul class="sw-map-markers" aria-label="Places with bookable resources">
+                    <li th:each="h : ${view.hotspots}" class="sw-marker-item" th:style="'left:' + ${#numbers.formatDecimal(h.leftPercent, 1, 2, 'POINT')} + '%;top:' + ${#numbers.formatDecimal(h.topPercent, 1, 2, 'POINT')} + '%'">
+                        <button type="button" class="sw-marker" th:attr="data-hotspot=${h.hotspot.id}, aria-controls='panel-' + ${h.hotspot.id}, aria-label=${h.hotspot.label} + ': ' + ${#lists.size(h.resources)} + ' bookable'"
+                                aria-expanded="false">
+                            <span class="sw-marker-dot" aria-hidden="true"></span>
+                            <span class="sw-marker-label" aria-hidden="true" th:text="${h.hotspot.label}">Place</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <p class="small text-secondary mt-2 mb-0" th:text="${view.map.attribution}">Attribution</p>
+        </div>
+
+        <aside class="sw-map-panel sw-panel" aria-live="polite" id="map-panel">
+            <div data-map-empty>
+                <h2 class="h6 text-uppercase sw-eyebrow">Nothing selected</h2>
+                <p class="small text-secondary">Select a marker on the map, or a place below, to see its bookable spaces.</p>
+                <button th:each="h : ${view.hotspots}" type="button" class="btn btn-sm btn-outline-secondary sw-place-pick"
+                        th:attr="data-hotspot-pick=${h.hotspot.id}">
+                    <span th:text="${h.hotspot.label}">Place</span>
+                    <span class="small text-secondary"> &middot; <span th:text="${#lists.size(h.resources)}">1</span> bookable</span>
+                </button>
+            </div>
+            <section th:each="h : ${view.hotspots}" th:id="'panel-' + ${h.hotspot.id}" class="sw-map-place" hidden>
+                <h2 class="h5 mb-1" th:text="${h.hotspot.label}">Place</h2>
+                <p class="small text-secondary" th:text="${h.hotspot.summary}">Summary</p>
+                <ul class="list-unstyled mb-3 sw-place-list">
+                    <li th:each="r : ${h.resources}">
+                        <a class="sw-place-resource" th:href="@{/resources/{id}/availability(id=${r.id})}">
+                            <span class="fw-semibold" th:text="${r.name}">Room</span>
+                            <span class="d-block small text-secondary"><span th:text="${r.category}">Category</span><span th:if="${r.detail != ''}"> &middot; <span th:text="${r.detail}">Floor</span></span> &middot; capacity <span th:text="${r.capacity}">6</span></span>
+                            <span class="d-block small sw-request-cue" th:if="${@resourceNotices.forCategory(r.category) != ''}">Request this room (simulated) &rarr;</span>
+                        </a>
+                        <p class="small mb-1 sw-notice" th:if="${@resourceNotices.forCategory(r.category) != ''}" th:text="${@resourceNotices.forCategory(r.category)}"></p>
+                    </li>
+                </ul>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-map-close>Close</button>
+            </section>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/campus-map.js}" defer></script>
+</body>
+</html>

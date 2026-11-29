@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservations')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}/resources(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> Resources in <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-3" th:text="${resource.name}">Resource</h1>
+    <ul th:replace="~{fragments/layout :: resourceTabs('reservations')}"></ul>
+    <div th:replace="~{fragments/layout :: resourceNotice(${resource.category})}"></div>
+
+    <ul class="nav nav-pills sw-tabs gap-1 mb-3 flex-wrap">
+        <li class="nav-item" th:each="v : ${views}">
+            <a class="nav-link" th:classappend="${v == view} ? 'active'" th:href="@{/resources/{id}/reservations(id=${resource.id}, view=${v})}"
+               th:text="${#strings.capitalize(#strings.toLowerCase(v.name()))}">Upcoming</a>
+        </li>
+    </ul>
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(result.content)}">No reservations.</div>
+    <div class="sw-panel" th:unless="${#lists.isEmpty(result.content)}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>When (local)</th><th>Booked by</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${result.content}">
+                    <td th:text="${#temporals.format(r.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(r.endsAtLocal, 'HH:mm')}">range</td>
+                    <td th:text="${r.userName}">Name</td>
+                    <td><th:block th:if="${@resourceNotices.isSimulated(resource.category)}"><span th:replace="~{fragments/layout :: simulatedStatus(${r.status})}"></span></th:block><th:block th:unless="${@resourceNotices.isSimulated(resource.category)}"><span th:replace="~{fragments/layout :: reservationStatus(${r.status})}"></span></th:block></td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-secondary" th:href="@{/reservations/{id}(id=${r.id})}">Details</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Waitlist entry')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main" style="max-width: 760px">
+    <a class="small sw-link" th:href="@{/waitlist}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> My waitlist</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-4">
+        <h1 class="h3 mb-0" th:text="${entry.resourceName}">Resource</h1>
+        <span th:replace="~{fragments/layout :: waitlistStatus(${entry.status})}"></span>
+    </div>
+
+    <div class="sw-resource-notice mb-3" role="note" th:if="${@resourceNotices.isSimulatedResource(entry.resourceId)}" th:text="${@resourceNotices.forCategory('Hostel guest room')}"></div>
+
+    <!-- An offer is waiting: the most important thing on the page. -->
+    <div class="sw-panel sw-panel-accent mb-4" th:if="${entry.status.name() == 'OFFERED'}">
+        <h2 class="h5 mb-2">This time is being held for you</h2>
+        <p class="mb-2" th:if="${entry.canAccept}">
+            Accept before <strong th:text="${@timeDisplay.utc(entry.offerExpiresAt)}">time</strong>
+            (about <span th:text="${minutesLeft}">5</span> minutes left). If you do nothing, the offer expires and the time goes to the next person.
+        </p>
+        <p class="mb-2 text-warning" th:unless="${entry.canAccept}">This offer has expired. It is being released and can no longer be accepted.</p>
+        <div class="d-flex flex-wrap gap-2" th:if="${entry.canAccept}">
+            <form th:action="@{/waitlist/{id}/accept(id=${entry.id})}" method="post" class="m-0">
+                <button type="submit" class="btn btn-success" th:text="${@resourceNotices.isSimulatedResource(entry.resourceId)} ? 'Accept the simulated offer' : 'Accept and confirm reservation'">Accept and confirm reservation</button>
+            </form>
+            <form th:action="@{/waitlist/{id}/decline(id=${entry.id})}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-danger">Decline</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="sw-panel mb-4">
+        <dl class="row small mb-0">
+            <dt class="col-sm-4 text-secondary">Requested start</dt>
+            <dd class="col-sm-8" th:text="${#temporals.format(entry.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' (' + ${entry.timeZone} + ')'">2026-06-10 10:00</dd>
+            <dt class="col-sm-4 text-secondary">Requested end</dt>
+            <dd class="col-sm-8" th:text="${#temporals.format(entry.endsAtLocal, 'yyyy-MM-dd HH:mm')}">2026-06-10 11:00</dd>
+            <dt class="col-sm-4 text-secondary">Joined</dt>
+            <dd class="col-sm-8" th:text="${@timeDisplay.utc(entry.createdAt)}">when</dd>
+            <th:block th:if="${entry.status.name() == 'WAITING'}">
+                <dt class="col-sm-4 text-secondary">Position</dt>
+                <dd class="col-sm-8"><span th:text="${entry.queuePosition}">1</span> among people waiting for overlapping times
+                    <div class="text-secondary">A snapshot: people ahead may leave or be skipped, and offers go to the earliest request that can be served.</div></dd>
+            </th:block>
+            <th:block th:if="${entry.offerExpiresAt != null}">
+                <dt class="col-sm-4 text-secondary">Offer expires</dt>
+                <dd class="col-sm-8" th:text="${@timeDisplay.utc(entry.offerExpiresAt)}">when</dd>
+            </th:block>
+            <th:block th:if="${entry.closedAt != null}">
+                <dt class="col-sm-4 text-secondary">Ended</dt>
+                <dd class="col-sm-8">
+                    <span th:text="${@timeDisplay.utc(entry.closedAt)}">when</span>
+                    <span th:switch="${entry.closeReason.name()}">
+                        <span th:case="'ACCEPTED'"> — you accepted the offer.</span>
+                        <span th:case="'DECLINED'"> — you declined the offer.</span>
+                        <span th:case="'CANCELLED_BY_USER'"> — you left the waitlist.</span>
+                        <span th:case="'OFFER_EXPIRED'"> — the offer was not accepted in time.</span>
+                        <span th:case="'START_PASSED'"> — the requested time came too close to start.</span>
+                        <span th:case="*"> — the request can no longer be served.</span>
+                    </span>
+                    <div class="text-secondary" th:if="${entry.closeDetail != null}" th:text="${entry.closeDetail}">detail</div>
+                </dd>
+            </th:block>
+        </dl>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-success" th:if="${entry.status.name() == 'BOOKED'}" th:href="@{/reservations/{id}(id=${entry.reservationId})}">View your reservation</a>
+        <form th:if="${entry.status.name() == 'WAITING'}" th:action="@{/waitlist/{id}/cancel(id=${entry.id})}" method="post" class="m-0">
+            <button type="submit" class="btn btn-outline-danger">Leave the waitlist</button>
+        </form>
+        <a class="btn btn-outline-emerald" th:href="@{/resources/{id}/availability(id=${entry.resourceId})}">Availability</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

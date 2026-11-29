@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Campus facilities')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> <span th:text="${organization.name}">Organization</span></a>
+
+    <section class="sw-panel sw-campus-hero mt-2 mb-4" aria-labelledby="campus-title">
+        <p class="sw-eyebrow text-uppercase small mb-1">Campus facilities</p>
+        <h1 class="h3 mb-2" id="campus-title" th:text="${organization.name}">Campus</h1>
+        <p class="mb-3 text-secondary" th:text="${organization.description}">Description</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <a th:if="${hasMap}" class="btn btn-success" th:href="@{/organizations/{id}/campus-map(id=${organization.id})}">Open the campus map</a>
+            <a class="btn btn-outline-emerald" th:href="@{/organizations/{id}/resources(id=${organization.id})}">All resources</a>
+            <span class="sw-chip-inline" th:text="'All times shown in ' + ${organization.timeZone}">Asia/Kolkata</span>
+        </div>
+    </section>
+
+    <h2 class="h5">Browse by type</h2>
+    <div class="row g-3 mb-4" th:if="${!#lists.isEmpty(overview.categories)}">
+        <div class="col-6 col-md-4 col-xl-3" th:each="c : ${overview.categories}">
+            <a class="sw-panel h-100 sw-category" th:href="@{/organizations/{id}/resources(id=${organization.id}, category=${c.category})}">
+                <span class="d-block fw-semibold" th:text="${c.category}">Category</span>
+                <span class="small text-secondary"><span th:text="${c.count}">1</span> bookable</span>
+            </a>
+        </div>
+    </div>
+    <div class="sw-panel sw-empty mb-4" th:if="${#lists.isEmpty(overview.categories)}">No facilities have been added yet.</div>
+
+    <section th:if="${!#lists.isEmpty(library.floors)}" aria-labelledby="library-title" class="mb-4">
+        <h2 class="h5" id="library-title">Nava Nalanda Central Library: study seats</h2>
+        <p class="small text-secondary">Reserve one seat, not a whole floor. The library building has five storeys; seats are offered on
+            the ground to third floors only. Seat numbers and the number of seats per floor are <strong>illustrative demo data</strong>:
+            the library does not publish a seat-by-seat inventory.</p>
+        <nav aria-label="Library floors" class="sw-floors mb-3">
+            <a th:each="f : ${library.floors}" class="sw-floor" th:classappend="${f == library.selectedFloor} ? 'is-active'"
+               th:attr="aria-current=${f == library.selectedFloor} ? 'page' : null"
+               th:href="@{/organizations/{id}/campus(id=${organization.id}, floor=${f})}" th:text="${f}">Floor</a>
+        </nav>
+        <div class="sw-seats" role="list" th:attr="aria-label=${library.selectedFloor} + ' seats'">
+            <a th:each="s : ${library.seats}" role="listitem" class="sw-seat" th:href="@{/resources/{id}/calendar(id=${s.id})}"
+               th:title="${s.name} + ': see availability'" th:attr="aria-label=${s.name} + ', see availability and book'"
+               th:text="${#strings.substringAfter(s.name, 'Seat ')}">G-01</a>
+        </div>
+        <h3 class="h6 mt-4">Rooms in the library</h3>
+        <div class="row g-2">
+            <div class="col-md-6 col-xl-4" th:each="r : ${library.rooms}">
+                <a class="sw-panel d-block h-100" th:href="@{/resources/{id}/availability(id=${r.id})}">
+                    <span class="fw-semibold" th:text="${r.name}">Room</span>
+                    <span class="d-block small text-secondary"><span th:text="${r.category}">Category</span> &middot; <span th:text="${r.detail}">Floor</span> &middot; capacity <span th:text="${r.capacity}">6</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

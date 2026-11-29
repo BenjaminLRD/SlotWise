@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Members')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <a class="small sw-link" th:href="@{/organizations/{id}(id=${organization.id})}"><svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#arrow-left}"/></svg> <span th:text="${organization.name}">Organization</span></a>
+    <h1 class="h3 mt-2 mb-4">Members</h1>
+
+    <div class="sw-panel mb-4">
+        <h2 class="h6 text-uppercase sw-eyebrow">Add a registered user</h2>
+        <form th:action="@{/organizations/{id}/members(id=${organization.id})}" th:object="${addForm}" method="post" class="row g-2 align-items-start" novalidate>
+            <div class="col-md-6">
+                <input type="email" class="form-control" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'" th:field="*{email}" placeholder="person@example.com" aria-label="Email">
+                <div class="invalid-feedback" th:errors="*{email}">Invalid</div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" th:field="*{role}" aria-label="Role">
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">USER</option>
+                </select>
+            </div>
+            <div class="col-md-3"><button type="submit" class="btn btn-success w-100">Add member</button></div>
+        </form>
+    </div>
+
+    <div class="sw-panel">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr><th>Member</th><th>Role</th><th>Status</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${result.content}">
+                    <td>
+                        <div th:text="${m.fullName}">Name</div>
+                        <div class="small text-secondary" th:text="${m.email}">email</div>
+                        <span class="sw-status" th:if="${m.userId == selfId}">you</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/organizations/{o}/members/{u}/role(o=${organization.id},u=${m.userId},page=${result.page})}" method="post" class="d-flex gap-1">
+                            <select name="role" class="form-select form-select-sm" aria-label="Role">
+                                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == m.role}">USER</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Set</button>
+                        </form>
+                    </td>
+                    <td th:text="${m.status}">ACTIVE</td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <form th:action="@{/organizations/{o}/members/{u}/status(o=${organization.id},u=${m.userId},page=${result.page})}" method="post" class="m-0">
+                                <input type="hidden" name="status" th:value="${m.status.name() == 'ACTIVE'} ? 'INACTIVE' : 'ACTIVE'">
+                                <button type="submit" class="btn btn-sm btn-outline-warning" th:text="${m.status.name() == 'ACTIVE'} ? 'Deactivate' : 'Reactivate'">Deactivate</button>
+                            </form>
+                            <form th:action="@{/organizations/{o}/members/{u}/remove(o=${organization.id},u=${m.userId},page=${result.page})}" method="post" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/layout :: pager(${result}, @{/organizations/{id}/members(id=${organization.id})}, 'members')}"></div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

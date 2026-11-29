@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="760" viewBox="0 0 1850 760" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="640" y="23.6" font-size="19" fill="#2E7D4F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistEntry.status</text>
+<text x="1600" y="23.6" font-size="19" fill="#2F5D9B" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Reservation.status</text>
+<polyline points="1330.0,20.0 1330.0,700.0" fill="none" stroke="#6B7785" stroke-width="1.2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<ellipse cx="40" cy="300" rx="9" ry="9" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<rect x="65.0" y="275.0" width="170" height="50" rx="24" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="150" y="303.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WAITING</text>
+<rect x="1045.0" y="275.0" width="170" height="50" rx="24" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1130" y="303.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">OFFERED</text>
+<rect x="1045.0" y="535.0" width="170" height="50" rx="24" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1130" y="563.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">BOOKED</text>
+<rect x="555.0" y="115.0" width="170" height="50" rx="24" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="640" y="143.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">EXPIRED</text>
+<rect x="555.0" y="275.0" width="170" height="50" rx="24" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="640" y="303.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">CANCELLED</text>
+<rect x="555.0" y="435.0" width="170" height="50" rx="24" fill="#FDE8E8" stroke="#B03A3A" stroke-width="2"/>
+<text x="640" y="463.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">INELIGIBLE</text>
+<polyline points="49.0,300.0 54.2,300.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="65.0,300.0 53.0,305.4 53.0,294.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<text x="52" y="277.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">join()</text>
+<polyline points="150.0,275.0 150.0,60.0 1130.0,60.0 1130.0,264.2" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1130.0,275.0 1124.6,263.0 1135.4,263.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="395.625" y="42" width="488.75" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="640" y="53.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">PromotionEngine: whole interval free and user within limit -&gt; OFFERED hold + notification</text>
+<polyline points="225.0,292.0 545.2,144.5" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="555.0,140.0 546.4,149.9 541.8,140.1" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<polyline points="225.0,300.0 544.2,300.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="555.0,300.0 543.0,305.4 543.0,294.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<polyline points="225.0,308.0 545.2,455.5" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="555.0,460.0 541.8,459.9 546.4,450.1" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="272.517578125" y="203" width="154.96484375" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="350" y="214.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">start too soon or</text>
+<text x="350" y="229.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">passed (START_PASSED)</text>
+<rect x="353.5" y="306" width="53.0" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="380" y="317.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cancel()</text>
+<rect x="277.5078125" y="398" width="134.984375" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="345" y="409.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">no longer valid</text>
+<text x="345" y="424.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">(NO_LONGER_VALID)</text>
+<polyline points="1055.0,292.0 734.8,144.5" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="725.0,140.0 738.2,140.1 733.6,149.9" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<polyline points="1055.0,300.0 735.8,300.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="725.0,300.0 737.0,294.6 737.0,305.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<polyline points="1055.0,308.0 734.8,455.5" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="725.0,460.0 733.6,450.1 738.2,459.9" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="871.0" y="203" width="118.0" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="930" y="214.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">offer ran out</text>
+<text x="930" y="229.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">(OFFER_EXPIRED)</text>
+<rect x="839.0" y="306" width="122.0" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="900" y="317.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">decline() / withdraw()</text>
+<rect x="860.625" y="398" width="148.75" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="935" y="409.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">no longer valid at accept()</text>
+<text x="935" y="424.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">or at the next settle</text>
+<polyline points="1130.0,325.0 1130.0,524.2" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1130.0,535.0 1124.6,523.0 1135.4,523.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1141.876953125" y="426" width="96.24609375" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1190" y="437.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">accept() before</text>
+<text x="1190" y="452.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">the offer expires</text>
+<rect x="40" y="610" width="1250" height="120" rx="6" fill="#FFFDF3" stroke="#B7791F" stroke-width="1.5"/>
+<text x="56" y="630.3" font-size="15" fill="#B7791F" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Rules enforced by ck_waitlist_state (migration V5)</text>
+<text x="56" y="654.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">WAITING: no reservation, no offer expiry, not closed.  OFFERED: a hold reservation and an expiry, not closed.  BOOKED: a reservation and closed_at.</text>
+<text x="56" y="676.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">EXPIRED, CANCELLED and INELIGIBLE are terminal and always carry closed_at.  Entries are never deleted; FIFO order is (created_at, id).</text>
+<text x="56" y="698.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">A user cannot hold two active entries for the same resource and exact interval (partial unique index uq_waitlist_active_request).</text>
+<ellipse cx="1400" cy="140" rx="9" ry="9" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<rect x="1525.0" y="115.0" width="170" height="50" rx="24" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="1610" y="143.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">OFFERED</text>
+<rect x="1385.0" y="355.0" width="170" height="50" rx="24" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1470" y="383.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">CONFIRMED</text>
+<rect x="1635.0" y="355.0" width="170" height="50" rx="24" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1720" y="383.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">CANCELLED</text>
+<ellipse cx="1400" cy="450" rx="9" ry="9" fill="#1B2A41" stroke="#1B2A41" stroke-width="2"/>
+<polyline points="1409.0,140.0 1514.2,140.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1525.0,140.0 1513.0,145.4 1513.0,134.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1410.25" y="104" width="103.5" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1462" y="115.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">created by the</text>
+<text x="1462" y="130.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">promotion engine</text>
+<polyline points="1409.0,450.0 1442.7,413.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1450.0,405.0 1445.9,417.5 1437.9,410.2" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1348.125" y="476" width="103.75" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1400" y="487.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">created by book()</text>
+<polyline points="1570.0,165.0 1503.7,344.9" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1500.0,355.0 1499.1,341.9 1509.2,345.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1451.25" y="242" width="57.5" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1480" y="253.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">confirm()</text>
+<polyline points="1650.0,165.0 1697.3,344.6" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1700.0,355.0 1691.7,344.8 1702.2,342.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1677.625" y="242" width="104.75" height="34" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1730" y="253.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">release():</text>
+<text x="1730" y="268.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">declined / expired</text>
+<polyline points="1555.0,380.0 1624.2,380.0" fill="none" stroke="#1B2A41" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="1635.0,380.0 1623.0,385.4 1623.0,374.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.7"/>
+<rect x="1568.5" y="348" width="53.0" height="19" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="1595" y="359.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cancel()</text>
+<text x="1350" y="530.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">An OFFERED hold blocks its interval</text>
+<text x="1350" y="550.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">exactly like a CONFIRMED reservation</text>
+<text x="1350" y="570.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">(exclusion constraint). CANCELLED</text>
+<text x="1350" y="590.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">rows block nothing.</text>
+</svg>

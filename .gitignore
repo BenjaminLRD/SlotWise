@@ -1,0 +1,54 @@
+# Build output
+target/
+*.class
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Project-local toolchain (JDK, Maven, scratch PostgreSQL)
+.tools/
+
+# IDEs and OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Claude Code local files
+.claude/
+graphify-out/
+
+# Database backups (contain personal data)
+*.dump
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+*.pid
+
+# Backups and archives
+backups/
+backup/
+*.bak
+*.backup
+
+# Credentials and secrets
+.secrets/
+secrets/
+*credentials*.txt
+*password*.txt
+
+# Intermediate report build files (scripts, template, local backups): not published. The final report is report/SlotWise_Project_Report.docx
+report/work/

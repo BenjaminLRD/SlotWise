@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200" viewBox="0 0 1700 1200" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30" y="30" width="360" height="204" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="210.0" y="51.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Organization</text>
+<polyline points="30.0,64.0 390.0,64.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="80.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="40" y="99.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String name</text>
+<text x="40" y="118.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String slug</text>
+<text x="40" y="137.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String description</text>
+<text x="40" y="156.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">OrganizationStatus status</text>
+<text x="40" y="175.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String timeZone</text>
+<text x="40" y="194.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt, updatedAt</text>
+<polyline points="30.0,207.0 390.0,207.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="223.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">rename(String)</text>
+<rect x="480" y="30" width="340" height="204" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="650.0" y="51.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">OrganizationMember</text>
+<polyline points="480.0,64.0 820.0,64.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="490" y="80.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="490" y="99.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Organization organization</text>
+<text x="490" y="118.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">User user</text>
+<text x="490" y="137.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Role role</text>
+<text x="490" y="156.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">MembershipStatus status</text>
+<text x="490" y="175.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt, updatedAt</text>
+<polyline points="480.0,188.0 820.0,188.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="490" y="204.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">changeRole(Role)</text>
+<text x="490" y="223.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">changeStatus(MembershipStatus)</text>
+<rect x="910" y="30" width="340" height="185" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1080.0" y="51.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">User</text>
+<polyline points="910.0,64.0 1250.0,64.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="920" y="80.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="920" y="99.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String email</text>
+<text x="920" y="118.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String passwordHash</text>
+<text x="920" y="137.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String fullName</text>
+<text x="920" y="156.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UserStatus status</text>
+<text x="920" y="175.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt, updatedAt</text>
+<polyline points="910.0,188.0 1250.0,188.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="920" y="204.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">changeStatus(UserStatus)</text>
+<rect x="1340" y="30" width="330" height="177" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1505.0" y="51.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Notification</text>
+<polyline points="1340.0,64.0 1670.0,64.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1350" y="80.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="1350" y="99.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID userId</text>
+<text x="1350" y="118.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">NotificationType type</text>
+<text x="1350" y="137.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String title</text>
+<text x="1350" y="156.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String message</text>
+<text x="1350" y="175.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String link</text>
+<text x="1350" y="194.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt, readAt</text>
+<polyline points="390.0,140.0 480.0,140.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="410" y="128.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="462" y="128.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="820.0,140.0 910.0,140.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="840" y="128.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<text x="893" y="128.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="1250.0,130.0 1340.0,130.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="1270" y="118.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="1322" y="118.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<text x="1295" y="147.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">userId</text>
+<rect x="470" y="400" width="340" height="242" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="640.0" y="421.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Resource</text>
+<polyline points="470.0,434.0 810.0,434.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="480" y="450.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="480" y="469.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID organizationId</text>
+<text x="480" y="488.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String name, description</text>
+<text x="480" y="507.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String category, location</text>
+<text x="480" y="526.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int capacity</text>
+<text x="480" y="545.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String timeZone</text>
+<text x="480" y="564.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">ResourceStatus status</text>
+<text x="480" y="583.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt, updatedAt</text>
+<polyline points="470.0,596.0 810.0,596.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="480" y="612.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">rename(String)</text>
+<text x="480" y="631.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">changeStatus(ResourceStatus)</text>
+<rect x="30" y="400" width="340" height="139" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="200.0" y="421.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ScheduleEntry</text>
+<polyline points="30.0,434.0 370.0,434.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="450.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="40" y="469.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId</text>
+<text x="40" y="488.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">short dayOfWeek  (1..7)</text>
+<text x="40" y="507.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">LocalTime opensAt</text>
+<text x="40" y="526.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">LocalTime closesAt</text>
+<rect x="30" y="600" width="340" height="185" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="200.0" y="621.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">MaintenancePeriod</text>
+<polyline points="30.0,634.0 370.0,634.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="650.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="40" y="669.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId</text>
+<text x="40" y="688.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant startsAt, endsAt</text>
+<text x="40" y="707.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String reason</text>
+<text x="40" y="726.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID createdBy</text>
+<text x="40" y="745.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant cancelledAt</text>
+<polyline points="30.0,758.0 370.0,758.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="774.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">cancel(Instant)</text>
+<rect x="30" y="840" width="340" height="158" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="200.0" y="861.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ManagerAssignment</text>
+<polyline points="30.0,874.0 370.0,874.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="890.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id</text>
+<text x="40" y="909.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID organizationId</text>
+<text x="40" y="928.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId</text>
+<text x="40" y="947.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID userId</text>
+<text x="40" y="966.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID assignedBy</text>
+<text x="40" y="985.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant createdAt</text>
+<rect x="910" y="400" width="340" height="196" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1080.0" y="421.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationPolicy</text>
+<polyline points="910.0,434.0 1250.0,434.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="920" y="450.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId  (PK)</text>
+<text x="920" y="469.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int minDurationMinutes</text>
+<text x="920" y="488.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int maxDurationMinutes</text>
+<text x="920" y="507.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int slotMinutes</text>
+<text x="920" y="526.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int maxAdvanceDays</text>
+<text x="920" y="545.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int minNoticeMinutes</text>
+<text x="920" y="564.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int cancellationCutoffMinutes</text>
+<text x="920" y="583.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">int maxActivePerUser</text>
+<rect x="910" y="700" width="340" height="261" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1080.0" y="721.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Reservation</text>
+<polyline points="910.0,734.0 1250.0,734.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="920" y="750.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id, organizationId</text>
+<text x="920" y="769.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId, userId</text>
+<text x="920" y="788.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant startsAt, endsAt</text>
+<text x="920" y="807.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">ReservationStatus status</text>
+<text x="920" y="826.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant offerExpiresAt</text>
+<text x="920" y="845.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String idempotencyKey</text>
+<text x="920" y="864.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">String requestFingerprint</text>
+<text x="920" y="883.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant cancelledAt ...</text>
+<polyline points="910.0,896.0 1250.0,896.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="920" y="912.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">hold(...)  «static»</text>
+<text x="920" y="931.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">cancel(...)</text>
+<text x="920" y="950.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">isConfirmed(), isOffered()</text>
+<rect x="1340" y="600" width="330" height="280" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1505.0" y="621.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistEntry</text>
+<polyline points="1340.0,634.0 1670.0,634.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1350" y="650.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID id, organizationId</text>
+<text x="1350" y="669.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID resourceId, userId</text>
+<text x="1350" y="688.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant startsAt, endsAt</text>
+<text x="1350" y="707.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">WaitlistStatus status</text>
+<text x="1350" y="726.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant offeredAt</text>
+<text x="1350" y="745.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant offerExpiresAt</text>
+<text x="1350" y="764.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UUID reservationId</text>
+<text x="1350" y="783.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Instant closedAt</text>
+<text x="1350" y="802.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">CloseReason closeReason</text>
+<polyline points="1340.0,815.0 1670.0,815.0" fill="none" stroke="#2F5D9B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1350" y="831.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">offer(UUID, Instant, Instant)</text>
+<text x="1350" y="850.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">book(Instant)</text>
+<text x="1350" y="869.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">close(...)</text>
+<polyline points="130.0,234.0 130.0,330.0 640.0,330.0 640.0,400.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="150" y="252.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="656" y="384.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<text x="380" y="317.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">organizationId</text>
+<polyline points="470.0,440.0 370.0,440.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="452" y="428.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="388" y="428.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="470.0,540.0 430.0,540.0 430.0,640.0 370.0,640.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="452" y="528.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="388" y="628.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="470.0,610.0 450.0,610.0 450.0,880.0 370.0,880.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="462" y="598.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="388" y="868.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="810.0,440.0 910.0,440.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="828" y="428.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="893" y="428.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..1</text>
+<polyline points="590.0,642.0 590.0,790.0 910.0,790.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="606" y="660.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="893" y="778.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="810.0,610.0 860.0,610.0 860.0,650.0 1340.0,650.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="828" y="598.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text>
+<text x="1322" y="638.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..*</text>
+<polyline points="1250.0,800.0 1340.0,800.0" fill="none" stroke="#2F5D9B" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="1268" y="788.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..1</text>
+<text x="1322" y="788.7" font-size="13" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0..1</text>
+<text x="1295" y="815.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">hold</text>
+<rect x="470" y="1030" width="240" height="96" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="590.0" y="1044.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«enumerations»</text>
+<text x="590.0" y="1063.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Role / ReservationStatus</text>
+<polyline points="470.0,1078.0 710.0,1078.0" fill="none" stroke="#6B7785" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="480" y="1094.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">USER, RESOURCE_MANAGER, ADMIN</text>
+<text x="480" y="1113.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">CONFIRMED, OFFERED, CANCELLED</text>
+<rect x="730" y="1030" width="240" height="115" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="850.0" y="1044.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«enumeration»</text>
+<text x="850.0" y="1063.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ResourceStatus</text>
+<polyline points="730.0,1078.0 970.0,1078.0" fill="none" stroke="#6B7785" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="740" y="1094.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">ACTIVE</text>
+<text x="740" y="1113.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">INACTIVE</text>
+<text x="740" y="1132.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">UNDER_MAINTENANCE</text>
+<rect x="1340" y="930" width="230" height="172" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1455.0" y="944.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«enumeration»</text>
+<text x="1455.0" y="963.9" font-size="17" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistStatus</text>
+<polyline points="1340.0,978.0 1570.0,978.0" fill="none" stroke="#6B7785" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1350" y="994.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">WAITING</text>
+<text x="1350" y="1013.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">OFFERED</text>
+<text x="1350" y="1032.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">BOOKED</text>
+<text x="1350" y="1051.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">EXPIRED</text>
+<text x="1350" y="1070.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">CANCELLED</text>
+<text x="1350" y="1089.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">INELIGIBLE</text>
+<rect x="990" y="1010" width="330" height="140" rx="6" fill="#FFFDF3" stroke="#B7791F" stroke-width="1.5"/>
+<text x="1004" y="1030.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Solid line: JPA association</text>
+<text x="1004" y="1051.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">(@ManyToOne).</text>
+<text x="1004" y="1072.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Dashed line: reference by id column;</text>
+<text x="1004" y="1093.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">the entity stores a UUID, not an object.</text>
+<text x="1004" y="1114.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Links to User by userId are not repeated.</text>
+</svg>

@@ -1,0 +1,61 @@
+# Keeps the Docker build context small and keeps secrets and local state out of the image.
+# The build needs only: pom.xml, mvnw, .mvn/ and src/main/ (the Dockerfile copies exactly those).
+# "**/" makes a pattern match at any depth (without it a dockerignore pattern only matches at the context root).
+
+# Version control and CI
+.git
+.gitignore
+.gitattributes
+.github
+
+# Project-local toolchain: JDK, Maven, portable PostgreSQL and the demo database (hundreds of MB, never part of an image)
+.tools
+
+# Build output (the image builds its own)
+**/target
+
+# Local secrets and environment files
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+
+# Logs and temporary files
+**/*.log
+**/*.err
+**/*.tmp
+**/*.swp
+**/*.pid
+tmp
+
+# Local database files
+**/*.mv.db
+**/*.sqlite
+**/*.sqlite3
+**/*.dump
+**/pgdata
+**/pg-demo
+
+# IDEs, OS and assistant tooling
+**/.idea
+**/.vscode
+**/.settings
+**/.classpath
+**/.project
+**/*.iml
+**/.DS_Store
+**/Thumbs.db
+.claude
+graphify-out
+
+# Not needed to build or run the application
+docs
+scripts
+src/test
+README.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
+/campus-*.jpg

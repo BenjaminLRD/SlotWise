@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${organization.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+        <div>
+            <h1 class="h3 mb-1" th:text="${organization.name}">Organization</h1>
+            <span class="small text-secondary" th:text="${organization.slug}">slug</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a th:if="${hasCampus}" class="btn btn-success" th:href="@{/organizations/{id}/campus(id=${organization.id})}">Campus facilities</a>
+            <a th:if="${hasCampus}" class="btn btn-outline-emerald" th:href="@{/organizations/{id}/campus-map(id=${organization.id})}">Campus map</a>
+            <a class="btn" th:classappend="${hasCampus} ? 'btn-outline-emerald' : 'btn-success'" th:href="@{/organizations/{id}/resources(id=${organization.id})}">Resources</a>
+            <a th:if="${isAdmin}" class="btn btn-outline-emerald" th:href="@{/organizations/{id}/members(id=${organization.id})}">Manage members</a>
+            <a th:if="${isAdmin}" class="btn btn-outline-emerald" th:href="@{/organizations/{id}/analytics(id=${organization.id})}">Analytics</a>
+            <a th:if="${organization.myRole.name() == 'RESOURCE_MANAGER'}" class="btn btn-outline-emerald" th:href="@{/organizations/{id}/analytics/managed(id=${organization.id})}">Analytics</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Overview</h2>
+                <dl class="row small mb-0">
+                    <dt class="col-5 text-secondary">Your role</dt>
+                    <dd class="col-7" th:text="${organization.myRole}">USER</dd>
+                    <dt class="col-5 text-secondary">Status</dt>
+                    <dd class="col-7" th:text="${organization.status}">ACTIVE</dd>
+                    <dt class="col-5 text-secondary">Time zone</dt>
+                    <dd class="col-7" th:text="${organization.timeZone}">UTC</dd>
+                    <dt class="col-5 text-secondary">Created</dt>
+                    <dd class="col-7" th:text="${@timeDisplay.utcDate(organization.createdAt)}">2026-01-01</dd>
+                    <dt class="col-12 text-secondary">Description</dt>
+                    <dd class="col-12" th:text="${organization.description} ?: 'No description.'">Description</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="col-lg-7" th:if="${isAdmin}">
+            <div class="sw-panel">
+                <h2 class="h6 text-uppercase sw-eyebrow">Edit organization</h2>
+                <form th:action="@{/organizations/{id}(id=${organization.id})}" th:object="${editForm}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" th:field="*{name}" maxlength="120">
+                        <div class="invalid-feedback" th:errors="*{name}">Invalid</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" th:field="*{description}" maxlength="1000"></textarea>
+                        <div class="invalid-feedback" th:errors="*{description}">Invalid</div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

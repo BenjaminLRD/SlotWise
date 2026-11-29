@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My waitlist')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="container py-4" id="main">
+    <h1 class="h3 mb-1">My waitlist</h1>
+    <p class="text-secondary small mb-3">Times you are waiting for. When one frees up you are offered it first-come, first-served and must accept before the offer expires.</p>
+    <ul class="nav nav-pills sw-tabs gap-1 mb-4 flex-wrap">
+        <li class="nav-item" th:each="v : ${views}">
+            <a class="nav-link" th:classappend="${v == view} ? 'active'" th:href="@{/waitlist(view=${v})}"
+               th:text="${#strings.capitalize(#strings.toLowerCase(v.name()))}">Active</a>
+        </li>
+    </ul>
+
+    <div class="sw-panel sw-empty" th:if="${#lists.isEmpty(result.content)}">
+        Nothing here. If a time you want is already reserved, open the resource and choose “Join the waitlist”.
+    </div>
+    <div class="sw-panel" th:unless="${#lists.isEmpty(result.content)}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Resource</th><th>When (local)</th><th>Status</th><th>Offer / position</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="e : ${result.content}" th:with="sim=${simulated.contains(e.resourceId)}">
+                    <td><a class="sw-link" th:href="@{/resources/{id}(id=${e.resourceId})}" th:text="${e.resourceName}">Lab</a><div class="small text-secondary" th:if="${sim}">Simulated: not a real hostel approval</div></td>
+                    <td>
+                        <span th:text="${#temporals.format(e.startsAtLocal, 'yyyy-MM-dd HH:mm')} + ' → ' + ${#temporals.format(e.endsAtLocal, 'HH:mm')}">range</span>
+                        <div class="small text-secondary" th:text="${e.timeZone}">UTC</div>
+                    </td>
+                    <td><span th:replace="~{fragments/layout :: waitlistStatus(${e.status})}"></span></td>
+                    <td class="small">
+                        <span th:if="${e.status.name() == 'OFFERED'}">Accept before <strong th:text="${@timeDisplay.utc(e.offerExpiresAt)}">time</strong></span>
+                        <span th:if="${e.status.name() == 'WAITING'}">Position <span th:text="${e.queuePosition}">1</span> for this time</span>
+                    </td>
+                    <td class="text-end"><a class="btn btn-sm" th:classappend="${e.canAccept} ? 'btn-success' : 'btn-outline-secondary'" th:href="@{/waitlist/{id}(id=${e.id})}" th:text="${e.canAccept} ? 'Review offer' : 'Details'">Details</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: pager(${result}, @{/waitlist(view=${view})}, 'waitlist entries')}"></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

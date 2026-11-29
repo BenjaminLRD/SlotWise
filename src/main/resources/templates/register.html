@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body>
+<div class="sw-auth">
+    <aside th:replace="~{fragments/layout :: authAside('dusk')}"></aside>
+    <main class="sw-auth-main" id="main">
+        <div class="sw-auth-card">
+            <a class="sw-brand sw-auth-mobile-brand" th:href="@{/}"><svg th:replace="~{fragments/layout :: brandMark}"></svg>SlotWise</a>
+            <h1>Create your account</h1>
+            <p class="sw-auth-lede">Takes a minute. You can create or join an organization afterwards.</p>
+
+            <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+                <div th:replace="~{fragments/layout :: formErrors(${form})}"></div>
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full name</label>
+                    <div class="sw-field">
+                        <input type="text" class="form-control" th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'" th:field="*{fullName}" autocomplete="name" maxlength="100" placeholder="Ada Lovelace">
+                        <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#user}"/></svg>
+                        <div class="invalid-feedback" th:errors="*{fullName}">Invalid name</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="sw-field">
+                        <input type="email" class="form-control" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'" th:field="*{email}" autocomplete="username" maxlength="254" placeholder="you@organization.com">
+                        <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#mail}"/></svg>
+                        <div class="invalid-feedback" th:errors="*{email}">Invalid email</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="sw-field">
+                        <input type="password" class="form-control" th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'" th:field="*{password}" autocomplete="new-password" placeholder="At least 10 characters">
+                        <svg class="sw-i" aria-hidden="true"><use th:href="@{/images/icons.svg#lock}"/></svg>
+                        <div class="invalid-feedback" th:errors="*{password}">Invalid password</div>
+                    </div>
+                    <div class="form-text">At least 10 characters. Use a passphrase you do not use elsewhere.</div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 py-2">Create account</button>
+            </form>
+            <p class="sw-auth-foot">Already registered? <a th:href="@{/login}" class="sw-link">Sign in</a></p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

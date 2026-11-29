@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1260" viewBox="0 0 1700 1260" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30" y="30" width="360" height="190" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<rect x="30" y="30" width="360" height="30" rx="4" fill="#2F5D9B" stroke="#2F5D9B" stroke-width="2"/>
+<text x="210.0" y="49.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">organizations</text>
+<text x="38" y="75.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="74" y="76.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="74" y="94.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">name varchar(120)</text>
+<text x="38" y="111.8" font-size="12" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">UQ</text>
+<text x="74" y="112.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">slug varchar(63)</text>
+<text x="74" y="130.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">description varchar(1000)</text>
+<text x="74" y="148.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status  ACTIVE|SUSPENDED</text>
+<text x="74" y="166.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">time_zone varchar(64)  [V6]</text>
+<text x="74" y="184.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">created_at, updated_at</text>
+<polyline points="30.0,193.0 390.0,193.0" fill="none" stroke="#2F5D9B" stroke-width="1" stroke-linejoin="round"/>
+<text x="38" y="207.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">CHECK slug ~ &#x27;^[a-z0-9]+(-[a-z0-9]+)*$&#x27;</text>
+<rect x="480" y="30" width="360" height="188" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<rect x="480" y="30" width="360" height="30" rx="4" fill="#2F5D9B" stroke="#2F5D9B" stroke-width="2"/>
+<text x="660.0" y="49.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">organization_members</text>
+<text x="488" y="75.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="524" y="76.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="488" y="93.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="524" y="94.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">organization_id -&gt; organizations</text>
+<text x="488" y="111.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="524" y="112.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">user_id -&gt; users</text>
+<text x="524" y="130.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">role  USER|RESOURCE_MANAGER|ADMIN</text>
+<text x="524" y="148.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status  ACTIVE|INACTIVE</text>
+<text x="524" y="166.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">created_at, updated_at</text>
+<polyline points="480.0,175.0 840.0,175.0" fill="none" stroke="#2F5D9B" stroke-width="1" stroke-linejoin="round"/>
+<text x="488" y="189.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE (organization_id, user_id)</text>
+<text x="488" y="205.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">partial index: active ADMINs</text>
+<rect x="930" y="30" width="340" height="172" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<rect x="930" y="30" width="340" height="30" rx="4" fill="#2F5D9B" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1100.0" y="49.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">users</text>
+<text x="938" y="75.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="974" y="76.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="938" y="93.8" font-size="12" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">UQ</text>
+<text x="974" y="94.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">email varchar(254)</text>
+<text x="974" y="112.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">password_hash varchar(100)</text>
+<text x="974" y="130.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">full_name varchar(100)</text>
+<text x="974" y="148.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status  ACTIVE|DISABLED</text>
+<text x="974" y="166.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">created_at, updated_at</text>
+<polyline points="930.0,175.0 1270.0,175.0" fill="none" stroke="#2F5D9B" stroke-width="1" stroke-linejoin="round"/>
+<text x="938" y="189.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">email stored normalized (lower case)</text>
+<rect x="1380" y="30" width="290" height="154" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<rect x="1380" y="30" width="290" height="30" rx="4" fill="#6B7785" stroke="#6B7785" stroke-width="2"/>
+<text x="1525.0" y="49.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">notifications</text>
+<text x="1388" y="75.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="1424" y="76.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="1388" y="93.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="1424" y="94.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">user_id -&gt; users</text>
+<text x="1424" y="112.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">type varchar(40)</text>
+<text x="1424" y="130.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">title, message, link</text>
+<text x="1424" y="148.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">created_at, read_at</text>
+<polyline points="1380.0,157.0 1670.0,157.0" fill="none" stroke="#6B7785" stroke-width="1" stroke-linejoin="round"/>
+<text x="1388" y="171.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">index: unread per user (partial)</text>
+<rect x="30" y="380" width="360" height="224" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<rect x="30" y="380" width="360" height="30" rx="4" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2"/>
+<text x="210.0" y="399.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">resources</text>
+<text x="38" y="425.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="74" y="426.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="38" y="443.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="74" y="444.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">organization_id -&gt; organizations</text>
+<text x="74" y="462.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">name varchar(120)</text>
+<text x="74" y="480.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">category varchar(50), location</text>
+<text x="74" y="498.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">capacity int  1..100000</text>
+<text x="74" y="516.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">time_zone varchar(64)  IANA id</text>
+<text x="74" y="534.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status  ACTIVE|INACTIVE|</text>
+<text x="74" y="552.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">        UNDER_MAINTENANCE</text>
+<polyline points="30.0,561.0 390.0,561.0" fill="none" stroke="#2E7D4F" stroke-width="1" stroke-linejoin="round"/>
+<text x="38" y="575.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE (id, organization_id)</text>
+<text x="38" y="591.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE (organization_id, lower(name))</text>
+<rect x="30" y="650" width="360" height="152" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<rect x="30" y="650" width="360" height="30" rx="4" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2"/>
+<text x="210.0" y="669.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">resource_schedules</text>
+<text x="38" y="695.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="74" y="696.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="38" y="713.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="74" y="714.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">resource_id -&gt; resources</text>
+<text x="74" y="732.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">day_of_week 1..7 (ISO)</text>
+<text x="74" y="750.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">opens_at, closes_at  time</text>
+<polyline points="30.0,759.0 390.0,759.0" fill="none" stroke="#2E7D4F" stroke-width="1" stroke-linejoin="round"/>
+<text x="38" y="773.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">EXCLUDE USING gist: no overlapping intervals</text>
+<text x="38" y="789.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">per resource and day</text>
+<rect x="30" y="850" width="360" height="170" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<rect x="30" y="850" width="360" height="30" rx="4" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2"/>
+<text x="210.0" y="869.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">resource_maintenance</text>
+<text x="38" y="895.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="74" y="896.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="38" y="913.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="74" y="914.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">resource_id -&gt; resources</text>
+<text x="74" y="932.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">starts_at, ends_at timestamptz</text>
+<text x="74" y="950.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">reason varchar(500)</text>
+<text x="74" y="968.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">cancelled_at timestamptz</text>
+<polyline points="30.0,977.0 390.0,977.0" fill="none" stroke="#2E7D4F" stroke-width="1" stroke-linejoin="round"/>
+<text x="38" y="991.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">EXCLUDE USING gist (not cancelled):</text>
+<text x="38" y="1007.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">no overlapping maintenance</text>
+<rect x="30" y="1060" width="360" height="148" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<rect x="30" y="1060" width="360" height="30" rx="4" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2"/>
+<text x="210.0" y="1079.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">reservation_policies</text>
+<text x="38" y="1105.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="74" y="1106.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">resource_id -&gt; resources</text>
+<text x="74" y="1124.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">min/max_duration_minutes</text>
+<text x="74" y="1142.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">slot_minutes, max_advance_days</text>
+<text x="74" y="1160.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">min_notice_minutes</text>
+<text x="74" y="1178.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">cancellation_cutoff_minutes</text>
+<text x="74" y="1196.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">max_active_per_user</text>
+<rect x="480" y="380" width="360" height="168" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<rect x="480" y="380" width="360" height="30" rx="4" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2"/>
+<text x="660.0" y="399.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">resource_manager_assignments</text>
+<text x="488" y="425.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="524" y="426.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="488" y="443.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="524" y="444.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">(resource_id, organization_id)</text>
+<text x="488" y="461.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="524" y="462.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">(organization_id, user_id)</text>
+<text x="524" y="480.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">assigned_by -&gt; users (SET NULL)</text>
+<polyline points="480.0,489.0 840.0,489.0" fill="none" stroke="#2E7D4F" stroke-width="1" stroke-linejoin="round"/>
+<text x="488" y="503.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE (resource_id, user_id)</text>
+<text x="488" y="519.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">both composite FKs keep the row inside</text>
+<text x="488" y="535.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">one organization</text>
+<rect x="930" y="380" width="340" height="274" rx="4" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<rect x="930" y="380" width="340" height="30" rx="4" fill="#B7791F" stroke="#B7791F" stroke-width="2"/>
+<text x="1100.0" y="399.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">reservations</text>
+<text x="938" y="425.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="974" y="426.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="938" y="443.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="974" y="444.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">(resource_id, organization_id)</text>
+<text x="938" y="461.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="974" y="462.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">user_id -&gt; users</text>
+<text x="974" y="480.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">starts_at, ends_at timestamptz</text>
+<text x="974" y="498.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status CONFIRMED|OFFERED|CANCELLED</text>
+<text x="974" y="516.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">offer_expires_at  [V5]</text>
+<text x="974" y="534.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">idempotency_key varchar(100)</text>
+<text x="974" y="552.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">request_fingerprint (SHA-256)</text>
+<text x="974" y="570.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">cancelled_at, cancelled_by</text>
+<polyline points="930.0,579.0 1270.0,579.0" fill="none" stroke="#B7791F" stroke-width="1" stroke-linejoin="round"/>
+<text x="938" y="593.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">EXCLUDE USING gist (resource_id WITH =,</text>
+<text x="938" y="609.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">  tstzrange(starts_at, ends_at,&#x27;[)&#x27;) WITH &amp;&amp;)</text>
+<text x="938" y="625.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">  WHERE status IN (&#x27;CONFIRMED&#x27;,&#x27;OFFERED&#x27;)</text>
+<text x="938" y="641.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE (user_id, idempotency_key)</text>
+<rect x="1380" y="380" width="290" height="276" rx="4" fill="#F1E9FA" stroke="#6B4BA1" stroke-width="2"/>
+<rect x="1380" y="380" width="290" height="30" rx="4" fill="#6B4BA1" stroke="#6B4BA1" stroke-width="2"/>
+<text x="1525.0" y="399.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">waitlist_entries</text>
+<text x="1388" y="425.8" font-size="12" fill="#B03A3A" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">PK</text>
+<text x="1424" y="426.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">id uuid</text>
+<text x="1388" y="443.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="1424" y="444.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">(resource_id, organization_id)</text>
+<text x="1388" y="461.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="1424" y="462.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">user_id -&gt; users</text>
+<text x="1424" y="480.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">starts_at, ends_at</text>
+<text x="1424" y="498.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">status WAITING|OFFERED|BOOKED|</text>
+<text x="1424" y="516.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">       EXPIRED|CANCELLED|INELIGIBLE</text>
+<text x="1388" y="533.8" font-size="12" fill="#B7791F" text-anchor="start" font-family="Consolas, 'Courier New', monospace" font-weight="bold">FK</text>
+<text x="1424" y="534.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">reservation_id -&gt; reservations</text>
+<text x="1424" y="552.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">offer_expires_at, closed_at</text>
+<text x="1424" y="570.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">close_reason, close_detail</text>
+<text x="1424" y="588.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Consolas, 'Courier New', monospace">created_at  (FIFO order)</text>
+<polyline points="1380.0,597.0 1670.0,597.0" fill="none" stroke="#6B4BA1" stroke-width="1" stroke-linejoin="round"/>
+<text x="1388" y="611.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">CHECK ck_waitlist_state per status</text>
+<text x="1388" y="627.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">UNIQUE active (user,resource,interval)</text>
+<text x="1388" y="643.0" font-size="11" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-style="italic">index: queue (resource,created_at,id)</text>
+<polyline points="390.0,120.0 480.0,120.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="402" y="108.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="468" y="108.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="840.0,120.0 930.0,120.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="852" y="108.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<text x="918" y="108.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<polyline points="1270.0,100.0 1380.0,100.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1282" y="88.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="1368" y="88.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="210.0,220.0 210.0,380.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="222" y="236.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="222" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="660.0,218.0 660.0,380.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="672" y="234.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="672" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<text x="760" y="257.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">(organization_id, user_id)</text>
+<polyline points="390.0,420.0 480.0,420.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="402" y="408.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="468" y="408.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="390.0,470.0 412.0,470.0 412.0,1130.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="412.0,700.0 390.0,700.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="398" y="688.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="412.0,900.0 390.0,900.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="398" y="888.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="412.0,1110.0 390.0,1110.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="398" y="1098.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">0..1</text>
+<text x="398" y="458.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<polyline points="300.0,380.0 300.0,346.0 1030.0,346.0 1030.0,380.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1030.0,346.0 1500.0,346.0 1500.0,380.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="312" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="1042" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<text x="1512" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="1150.0,202.0 1150.0,380.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1162" y="218.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">1</text>
+<text x="1162" y="368.7" font-size="13" fill="#B03A3A" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">N</text>
+<polyline points="1270.0,600.0 1380.0,600.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1284" y="588.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">0..1</text>
+<text x="1366" y="588.7" font-size="13" fill="#B03A3A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">0..1</text>
+<text x="1325.0" y="615.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">hold</text>
+<rect x="480" y="740" width="780" height="150" rx="6" fill="#FFFDF3" stroke="#B7791F" stroke-width="1.5"/>
+<text x="496" y="762.3" font-size="15" fill="#B7791F" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Why overlapping bookings cannot exist</text>
+<text x="496" y="786.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">The EXCLUDE constraint on reservations is enforced by PostgreSQL inside every INSERT/UPDATE, even if the</text>
+<text x="496" y="807.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">application has a bug. CONFIRMED and OFFERED rows both block the interval; CANCELLED rows are outside the</text>
+<text x="496" y="828.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">constraint, so cancelling frees the time at commit. The composite foreign keys (id, organization_id) make</text>
+<text x="496" y="849.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">it impossible for a reservation, waitlist entry or assignment to name a resource of another organization.</text>
+<rect x="480" y="930" width="780" height="110" rx="6" fill="#F7F9FB" stroke="#6B7785" stroke-width="1.2"/>
+<text x="496" y="951.5" font-size="14" fill="#6B7785" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Reading the diagram</text>
+<text x="496" y="971.8" font-size="12" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1 / N / 0..1: parent side / many child rows / at most one. Every arrow is a FOREIGN KEY. Columns marked UQ are UNIQUE.</text>
+<text x="496" y="990.8" font-size="12" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">waitlist_entries and reservations also reference users (user_id) and resources (composite key); the bus lines above</text>
+<text x="496" y="1009.8" font-size="12" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">the second row show those links once.</text>
+</svg>

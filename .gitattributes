@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.jar binary
+# Markdown hard line breaks (two trailing spaces) are intentional here
+presentation/TELEPROMPTER-SCRIPT.md whitespace=-trailing-space

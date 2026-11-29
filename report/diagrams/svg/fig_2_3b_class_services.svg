@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1130" viewBox="0 0 1700 1130" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="420" y="34.0" width="340" height="92" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="590.0" y="47.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«controller»</text>
+<text x="590.0" y="66.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationController</text>
+<polyline points="420.0,80.0 760.0,80.0" fill="none" stroke="#2F5D9B" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="429" y="95.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">REST and page controllers call</text>
+<text x="429" y="113.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">book(request, idempotencyKey)</text>
+<rect x="420" y="226.0" width="340" height="128" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="590.0" y="239.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«service»</text>
+<text x="590.0" y="258.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationService</text>
+<polyline points="420.0,272.0 760.0,272.0" fill="none" stroke="#2F5D9B" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="429" y="287.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">book()  not transactional; translates</text>
+<text x="429" y="305.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">DB errors into 409 / replay</text>
+<text x="429" y="323.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">cancel()  @Transactional</text>
+<text x="429" y="341.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">@PreAuthorize on every method</text>
+<rect x="420" y="456.0" width="340" height="128" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="590.0" y="469.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="590.0" y="488.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">BookingTransaction</text>
+<polyline points="420.0,502.0 760.0,502.0" fill="none" stroke="#2F5D9B" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="429" y="517.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">execute()  @Transactional: lock</text>
+<text x="429" y="535.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">resource row, replay by key, validate,</text>
+<text x="429" y="553.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">pre-check, saveAndFlush</text>
+<text x="429" y="571.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">replayAfterRace()</text>
+<rect x="420" y="685.0" width="340" height="110" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="590.0" y="698.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«service»</text>
+<text x="590.0" y="717.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">AvailabilityService</text>
+<polyline points="420.0,731.0 760.0,731.0" fill="none" stroke="#2F5D9B" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="429" y="746.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">checkSlot(resourceId, interval, zone)</text>
+<text x="429" y="764.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">AVAILABLE | OUTSIDE_OPERATING_HOURS</text>
+<text x="429" y="782.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">| OVERLAPS_MAINTENANCE</text>
+<rect x="30" y="465.0" width="330" height="110" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="195.0" y="478.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«interface»</text>
+<text x="195.0" y="497.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationRepository</text>
+<polyline points="30.0,511.0 360.0,511.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="39" y="526.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">countOverlapping(), countActiveForUser()</text>
+<text x="39" y="544.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findByUserIdAndIdempotencyKey()</text>
+<text x="39" y="562.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findByIdForUpdate()  PESSIMISTIC_WRITE</text>
+<rect x="30" y="694.0" width="330" height="92" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="195.0" y="707.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«interface»</text>
+<text x="195.0" y="726.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ResourceRepository</text>
+<polyline points="30.0,740.0 360.0,740.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="39" y="755.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findByIdForUpdate()  PESSIMISTIC_WRITE</text>
+<text x="39" y="773.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">(the lock that serialises bookings)</text>
+<rect x="30" y="923.0" width="330" height="74" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="195.0" y="936.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«interface»</text>
+<text x="195.0" y="955.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationPolicyRepository</text>
+<polyline points="30.0,969.0 360.0,969.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="39" y="984.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findById(resourceId)</text>
+<rect x="850" y="474.0" width="330" height="92" rx="4" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="1015.0" y="487.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«interface»</text>
+<text x="1015.0" y="506.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistHook</text>
+<polyline points="850.0,520.0 1180.0,520.0" fill="none" stroke="#B7791F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="859" y="535.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">settle(resourceId)</text>
+<text x="859" y="553.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">settleInNewTransaction(resourceId)</text>
+<rect x="850" y="685.0" width="330" height="110" rx="4" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="1015.0" y="698.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="1015.0" y="717.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ReservationHolds</text>
+<polyline points="850.0,731.0 1180.0,731.0" fill="none" stroke="#2F5D9B" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="859" y="746.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">place(), release(), confirm()</text>
+<text x="859" y="764.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">isOccupied(), activeCount()</text>
+<text x="859" y="782.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">(an OFFERED hold is a reservation)</text>
+<rect x="850" y="905.0" width="330" height="110" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1015.0" y="918.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«interface»</text>
+<text x="1015.0" y="937.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistRepository</text>
+<polyline points="850.0,951.0 1180.0,951.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="859" y="966.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findQueueForUpdate()  FIFO:</text>
+<text x="859" y="984.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">order by createdAt, id</text>
+<text x="859" y="1002.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">findDueOffersForUpdate()</text>
+<rect x="850" y="235.0" width="330" height="110" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1015.0" y="248.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="1015.0" y="267.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistWorker</text>
+<polyline points="850.0,281.0 1180.0,281.0" fill="none" stroke="#2E7D4F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="859" y="296.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">@Scheduled sweep, default 30 s</text>
+<text x="859" y="314.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">runOnce(): settleResource() for each</text>
+<text x="859" y="332.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">resource that has work</text>
+<rect x="1260" y="34.0" width="380" height="92" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1450.0" y="47.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«service»</text>
+<text x="1450.0" y="66.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistService</text>
+<polyline points="1260.0,80.0 1640.0,80.0" fill="none" stroke="#2E7D4F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1269" y="95.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">join(), accept(), decline(), cancel()</text>
+<text x="1269" y="113.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">translates errors after rollback</text>
+<rect x="1260" y="235.0" width="380" height="110" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1450.0" y="248.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="1450.0" y="267.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistOperations</text>
+<polyline points="1260.0,281.0 1640.0,281.0" fill="none" stroke="#2E7D4F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1269" y="296.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">each method @Transactional; locks the</text>
+<text x="1269" y="314.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">resource row first (same order as booking)</text>
+<text x="1269" y="332.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">join, accept, decline, cancel, settleResource</text>
+<rect x="1260" y="465.0" width="380" height="110" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1450.0" y="478.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="1450.0" y="497.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">WaitlistSettler</text>
+<polyline points="1260.0,511.0 1640.0,511.0" fill="none" stroke="#2E7D4F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1269" y="526.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">implements WaitlistHook</text>
+<text x="1269" y="544.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">settle() -&gt; PromotionEngine.settle()</text>
+<text x="1269" y="562.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">settleInNewTransaction() -&gt; operations</text>
+<rect x="1260" y="676.0" width="380" height="128" rx="4" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="1450.0" y="689.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«component»</text>
+<text x="1450.0" y="708.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">PromotionEngine</text>
+<polyline points="1260.0,722.0 1640.0,722.0" fill="none" stroke="#2E7D4F" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1269" y="737.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">settle(): expire due offers, then walk the</text>
+<text x="1269" y="755.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">WAITING entries in FIFO order:</text>
+<text x="1269" y="773.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">offer / close / keep waiting</text>
+<text x="1269" y="791.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">validity(), close()</text>
+<rect x="1260" y="914.0" width="380" height="92" rx="4" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="1450.0" y="927.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">«service»</text>
+<text x="1450.0" y="946.1" font-size="16" fill="#1B2A41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold">NotificationService</text>
+<polyline points="1260.0,960.0 1640.0,960.0" fill="none" stroke="#6B7785" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1269" y="975.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">notify(userId, type, title, message, link)</text>
+<text x="1269" y="993.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">same transaction as the event</text>
+<polyline points="590.0,126.0 590.0,215.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="590.0,226.0 584.6,214.0 595.4,214.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="590.0,354.0 590.0,445.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="590.0,456.0 584.6,444.0 595.4,444.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="590.0,584.0 590.0,674.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="590.0,685.0 584.6,673.0 595.4,673.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="420.0,544.0 392.0,544.0 392.0,960.0 370.8,960.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="360.0,960.0 372.0,954.6 372.0,965.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="392.0,740.0 370.8,740.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="360.0,740.0 372.0,734.6 372.0,745.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="420.0,520.0 370.8,520.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="360.0,520.0 372.0,514.6 372.0,525.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="760.0,520.0 839.2,520.0" fill="none" stroke="#B7791F" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="850.0,520.0 838.0,525.4 838.0,514.6" fill="#B7791F" stroke="#B7791F" stroke-width="2"/>
+<text x="765" y="512.7" font-size="13" fill="#B7791F" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="bold">settle()</text>
+<polyline points="1260.0,520.0 1194.4,520.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polygon points="1180.0,520.0 1194.4,512.8 1194.4,527.2" fill="#FFFFFF" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="1195" y="535.8" font-size="12" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">implements</text>
+<polyline points="1450.0,575.0 1450.0,665.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1450.0,676.0 1444.6,664.0 1455.4,664.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1450.0,465.0 1450.0,355.8" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1450.0,345.0 1455.4,357.0 1444.6,357.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1450.0,126.0 1450.0,224.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1450.0,235.0 1444.6,223.0 1455.4,223.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1180.0,290.0 1249.2,290.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1260.0,290.0 1248.0,295.4 1248.0,284.6" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1640.0,290.0 1672.0,290.0 1672.0,740.0 1650.8,740.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1640.0,740.0 1652.0,734.6 1652.0,745.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="1586" y="367.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">accept() / join() call</text>
+<text x="1586" y="383.8" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">engine.settle()</text>
+<polyline points="1260.0,740.0 1190.8,740.0" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1180.0,740.0 1192.0,734.6 1192.0,745.4" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1560.0,804.0 1560.0,903.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1560.0,914.0 1554.6,902.0 1565.4,902.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<polyline points="1320.0,804.0 1320.0,884.5 1015.0,884.5 1015.0,894.2" fill="none" stroke="#1B2A41" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1015.0,905.0 1009.6,893.0 1020.4,893.0" fill="#1B2A41" stroke="#1B2A41" stroke-width="1.6"/>
+<text x="1120" y="876.3" font-size="12" fill="#44546A" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">reads the FIFO queue</text>
+<rect x="30" y="1060" width="20" height="14" rx="8" fill="#E8F0FB" stroke="#2F5D9B" stroke-width="2"/>
+<text x="58" y="1068.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">reservation package</text>
+<rect x="250" y="1060" width="20" height="14" rx="8" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="2"/>
+<text x="278" y="1068.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">waitlist package</text>
+<rect x="440" y="1060" width="20" height="14" rx="8" fill="#F1F3F5" stroke="#6B7785" stroke-width="2"/>
+<text x="468" y="1068.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">repository / other module</text>
+<rect x="680" y="1060" width="20" height="14" rx="8" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<text x="708" y="1068.7" font-size="13" fill="#1B2A41" text-anchor="start" font-family="Arial, Helvetica, sans-serif">public interface that decouples the two modules</text>
+<text x="30" y="1098.7" font-size="13" fill="#44546A" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Solid arrow: calls / uses.  Dashed hollow arrow: implements.  Only the main collaborations are drawn.</text>
+</svg>
